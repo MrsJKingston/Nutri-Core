@@ -8,7 +8,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# Hilangkan ruang kosong dan header bawaan Streamlit agar tampil penuh
 st.markdown(
     """
     <style>
@@ -31,8 +30,16 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# Baca dan tampilkan file HTML
-html_path = Path(__file__).parent / "index.html"
+base_dir = Path(__file__).parent
+html_files = sorted(base_dir.glob("*.html"))
+
+if not html_files:
+    st.error("File .html tidak ditemukan di folder yang sama dengan app.py.")
+    st.write("Daftar file/folder yang ada:", [p.name for p in base_dir.iterdir()])
+    st.stop()
+
+# Pakai index.html jika ada, jika tidak pakai file .html pertama yang ditemukan
+html_path = next((p for p in html_files if p.name.lower() == "index.html"), html_files[0])
 html_code = html_path.read_text(encoding="utf-8")
 
 components.html(html_code, height=900, scrolling=True)
