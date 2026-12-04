@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTRI-CORE // PIXEL FARM LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   NUTRI-CORE // PIXEL FARM LAB — 16-BIT RETRO-FUTURISTIC DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  --bg: #0d0f1e;
+  --bg-2: #12162b;
+  --panel: #161a30;
+  --panel-alt: #1d2240;
+  --ink: #eef6ff;
+  --ink-soft: #a7b8d6;
+  --mute: #6d7fa3;
+  --border: #00f5d4;
+  --border-dim: #2f3b66;
+  --shadow-px: #050711;
+  --cyan: #00f5d4;
+  --green: #39ff14;
+  --gold: #ffd166;
+  --red: #ff4d6d;
+  --purple: #9b5de5;
+  --cyan-bg: rgba(0, 245, 212, 0.13);
+  --green-bg: rgba(57, 255, 20, 0.13);
+  --gold-bg: rgba(255, 209, 102, 0.15);
+  --red-bg: rgba(255, 77, 109, 0.16);
+  --purple-bg: rgba(155, 93, 229, 0.16);
+  --grid-dot: rgba(0, 245, 212, 0.09);
+  --font-title: 'Press Start 2P', monospace;
+  --font-hud: 'Silkscreen', monospace;
+  --font-body: 'VT323', monospace;
+}
+
+[data-theme="light"] {
+  --bg: #eef3df;
+  --bg-2: #e2ebd0;
+  --panel: #fdfdf5;
+  --panel-alt: #f2f6e6;
+  --ink: #1e293b;
+  --ink-soft: #334155;
+  --mute: #64748b;
+  --border: #1e293b;
+  --border-dim: #94a3b8;
+  --shadow-px: #94a3b8;
+  --cyan: #0284c7;
+  --green: #16a34a;
+  --gold: #d97706;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --cyan-bg: rgba(2, 132, 199, 0.12);
+  --green-bg: rgba(22, 163, 74, 0.13);
+  --gold-bg: rgba(217, 119, 6, 0.14);
+  --red-bg: rgba(220, 38, 38, 0.12);
+  --purple-bg: rgba(124, 58, 237, 0.12);
+  --grid-dot: rgba(30, 41, 59, 0.08);
+}
+
+* { box-sizing: border-box; border-radius: 0 !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.35;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: none;
+}
+
+canvas, svg.px-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Optional CRT Scanlines */
+body.crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.11) 0px,
+    rgba(0, 0, 0, 0.11) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.px-title { font-family: var(--font-title); letter-spacing: 0.5px; }
+.px-hud { font-family: var(--font-hud); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.muted { color: var(--mute); }
+.hid { display: none !important; }
+
+/* ================= PIXEL BOXES & BUTTONS ================= */
+.px-card {
+  background: var(--panel);
+  border: 3px solid var(--border-dim);
+  box-shadow: 4px 4px 0 var(--shadow-px), inset 0 0 0 2px var(--bg-2);
+  padding: 16px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.px-card.neon {
+  border-color: var(--border);
+  box-shadow: 5px 5px 0 var(--shadow-px), 0 0 18px rgba(0, 245, 212, 0.12);
+}
+
+.px-subbox {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  box-shadow: 3px 3px 0 var(--shadow-px);
+  padding: 12px;
+}
+
+button, .btn {
+  font-family: var(--font-hud);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--panel-alt);
+  color: var(--ink);
+  border: 2px solid var(--border-dim);
+  box-shadow: 3px 3px 0 var(--shadow-px);
+  padding: 7px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+  transition: transform 0.08s, box-shadow 0.08s, border-color 0.12s;
+  white-space: nowrap;
+}
+button:hover, .btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+}
+button:active, .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-px);
+}
+button.primary {
+  font-family: var(--font-title);
+  font-size: 11px;
+  background: var(--cyan);
+  color: #09101d;
+  border: 3px solid var(--ink);
+  padding: 10px 14px;
+}
+button.primary:hover {
+  background: var(--green);
+  color: #09101d;
+  border-color: var(--ink);
+}
+button.danger {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: var(--red);
+}
+button.danger:hover { background: var(--red); color: #fff; }
+button.sm { padding: 4px 8px; font-size: 11px; }
+button.active-toggle {
+  background: var(--cyan-bg);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+input, select {
+  font-family: var(--font-body);
+  font-size: 20px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--border-dim);
+  padding: 5px 9px;
+  width: 100%;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--cyan); }
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  background: var(--bg);
+  border: 2px solid var(--border-dim);
+  padding: 0;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 20px;
+  background: var(--cyan);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+label {
+  display: block;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+/* ================= STICKY PIXEL HUD BAR ================= */
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--panel);
+  border-bottom: 3px solid var(--border);
+  box-shadow: 0 4px 0 var(--shadow-px);
+  padding: 8px 14px;
+}
+.hud-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-badge {
+  width: 38px; height: 38px;
+  background: var(--bg);
+  border: 2px solid var(--cyan);
+  display: grid; place-items: center;
+  box-shadow: 2px 2px 0 var(--shadow-px);
+}
+.brand-title { font-family: var(--font-title); font-size: 13px; color: var(--cyan); line-height: 1.3; }
+.brand-sub { font-family: var(--font-hud); font-size: 10px; color: var(--mute); }
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hud-chip {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 4px 9px;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-chip.ok { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+.hud-chip.warn { border-color: var(--gold); color: var(--gold); background: var(--gold-bg); }
+.hud-chip.err { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+
+.hud-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ================= LAYOUT & STEPPER ================= */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px 14px 80px;
+}
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.step-btn {
+  padding: 10px 12px;
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--panel);
+}
+.step-btn.active {
+  border-color: var(--cyan);
+  background: var(--cyan-bg);
+  color: var(--ink);
+}
+.step-num {
+  font-family: var(--font-title);
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  padding: 6px 8px;
+}
+.step-btn.active .step-num { background: var(--cyan); color: #09101d; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--border-dim);
+  flex-wrap: wrap;
+}
+.card-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 13px;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.step1-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
+.lab-layout { display: grid; grid-template-columns: 1.28fr 1fr; gap: 16px; align-items: start; }
+
+/* ================= STEP 1: PIXEL ARENA & CARDS ================= */
+.arena-wrap {
+  background: var(--bg);
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+  padding: 8px;
+}
+.arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+#farmCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid var(--border-dim);
+  background: #0a1024;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cat-card {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  box-shadow: 3px 3px 0 var(--shadow-px);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.cat-card:hover { border-color: var(--cyan); color: var(--ink); }
+.cat-card.active {
+  border-color: var(--cyan);
+  background: var(--cyan-bg);
+  color: var(--cyan);
+}
+
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pill {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  padding: 5px 10px;
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.pill.active {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.target-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.target-chip {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 7px 10px;
+}
+.target-chip small { display: block; font-family: var(--font-hud); font-size: 10px; color: var(--mute); }
+.target-chip b { font-size: 21px; color: var(--gold); }
+
+/* ================= STEP 2: MIXER, RPG DIALOG & PIXEL CHARTS ================= */
+.opt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.opt-bar select { width: auto; flex: 1 1 180px; }
+
+.px-loader {
+  height: 14px;
+  background: var(--bg);
+  border: 2px solid var(--cyan);
+  margin-bottom: 12px;
+  padding: 2px;
+}
+.px-loader-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, var(--green) 0 10px, transparent 10px 13px);
+  transition: width 0.25s steps(8);
+}
+
+/* RPG NPC Dialog Box */
+.npc-dialog {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.npc-dialog.ok { border-color: var(--green); }
+.npc-dialog.lo { border-color: var(--red); }
+.npc-dialog.hi { border-color: var(--gold); }
+.npc-portrait {
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  background: var(--panel-alt);
+  border: 2px solid var(--border-dim);
+  display: grid; place-items: center;
+}
+.npc-name {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.npc-text { font-size: 19px; line-height: 1.25; }
+
+/* Mixer Item */
+.mix-item {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+.mix-item.locked {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+}
+.mix-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mix-name { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 21px; }
+.mix-controls {
+  display: grid;
+  grid-template-columns: auto 1fr 82px auto 110px;
+  gap: 6px;
+  align-items: center;
+}
+.mix-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: var(--mute);
+  margin-top: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.g-badge {
+  font-family: var(--font-hud);
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.g-H { color: var(--green); background: var(--green-bg); }
+.g-E { color: var(--gold); background: var(--gold-bg); }
+.g-P { color: var(--cyan); background: var(--cyan-bg); }
+.g-M { color: var(--purple); background: var(--purple-bg); }
+.g-X { color: var(--red); background: var(--red-bg); }
+
+/* Pixel Charts */
+.viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.viz-card {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 10px;
+  text-align: center;
+}
+.viz-card h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  color: var(--cyan);
+}
+.viz-card canvas { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* RPG Segmented HP Bars */
+.hp-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  background: var(--bg);
+  border: 2px solid var(--border-dim);
+  padding: 2px;
+  min-width: 96px;
+}
+.hp-seg { flex: 1; background: rgba(255, 255, 255, 0.06); }
+.hp-seg.on.ok { background: var(--green); }
+.hp-seg.on.lo { background: var(--red); animation: blink 0.8s steps(2) infinite; }
+.hp-seg.on.hi { background: var(--gold); }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+.st-tag {
+  font-family: var(--font-hud);
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 2px solid currentColor;
+  display: inline-block;
+}
+.st-tag.ok { color: var(--green); background: var(--green-bg); }
+.st-tag.lo { color: var(--red); background: var(--red-bg); }
+.st-tag.hi { color: var(--gold); background: var(--gold-bg); }
+.st-tag.idle { color: var(--mute); border-color: var(--border-dim); }
+
+/* Arcade Power Meter (Ratios) */
+.meter-box {
+  background: var(--bg-2);
+  border: 2px solid var(--border-dim);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-hud);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.meter-track {
+  position: relative;
+  height: 12px;
+  background: var(--bg);
+  border: 2px solid var(--border-dim);
+}
+.meter-zone {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: var(--green-bg);
+  border-left: 2px solid var(--green);
+  border-right: 2px solid var(--green);
+}
+.meter-needle {
+  position: absolute;
+  top: -3px; bottom: -3px;
+  width: 6px;
+  background: var(--gold);
+  border: 1px solid #000;
+  transform: translateX(-50%);
+}
+
+/* ================= TABLES ================= */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 19px; }
+th {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  text-align: left;
+  color: var(--cyan);
+  padding: 7px 6px;
+  border-bottom: 2px solid var(--border-dim);
+}
+td { padding: 6px; border-bottom: 1px dashed var(--border-dim); }
+
+/* ================= STEP 3: KPI, COST DRIVER & DIGESTIBILITY ================= */
+.kpi-card {
+  background: var(--bg-2);
+  border: 3px solid var(--border-dim);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+  padding: 12px;
+}
+.kpi-card.s-rank { border-color: var(--green); }
+.kpi-card small { display: block; font-family: var(--font-hud); font-size: 10px; color: var(--mute); }
+.kpi-val { font-family: var(--font-title); font-size: 15px; color: var(--gold); margin: 6px 0 4px; }
+.kpi-sub { font-size: 17px; color: var(--ink-soft); }
+
+.cost-row { margin-bottom: 9px; }
+.cost-head { display: flex; justify-content: space-between; font-size: 18px; margin-bottom: 2px; }
+.cost-track {
+  height: 14px;
+  background: var(--bg);
+  border: 2px solid var(--border-dim);
+  padding: 2px;
+}
+.cost-fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, var(--green) 8px 10px);
+}
+
+.dig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.dig-card {
+  background: var(--bg);
+  border: 2px solid var(--border-dim);
+  padding: 8px 4px;
+  text-align: center;
+}
+.dig-card canvas { display: block; margin: 0 auto 4px; }
+.dig-rank {
+  font-family: var(--font-title);
+  font-size: 10px;
+  padding: 2px 5px;
+  display: inline-block;
+  margin-top: 3px;
+}
+
+/* ================= MODALS & TOAST ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 17, 0.82);
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--panel);
+  border: 3px solid var(--border);
+  box-shadow: 6px 6px 0 var(--shadow-px);
+  width: 100%;
+  max-width: 840px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-head {
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-head h3 { margin: 0; font-family: var(--font-title); font-size: 12px; color: var(--cyan); }
+.modal-body { padding: 14px 16px; overflow-y: auto; }
+
+.toast-wrap {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  background: var(--panel);
+  border: 3px solid var(--green);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-family: var(--font-hud);
+  font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .step1-grid, .lab-layout { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .stepper, .grid-2, .grid-3, .viz-grid { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .mix-controls { grid-template-columns: auto 1fr 70px auto 92px; }
+  .hud-inner { justify-content: center; }
+}
+
+/* ================= PRINT REPORT ================= */
+@media print {
+  body { background: #fff !important; color: #000 !important; font-family: monospace; }
+  body.crt::after, .hud, .stepper, .noprint, .modal-backdrop, .toast-wrap { display: none !important; }
+  .px-card, .px-subbox, .kpi-card { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; break-inside: avoid; }
+  .card-title, .kpi-val, th { color: #000 !important; }
+}
+</style>
+</head>
+<body class="crt">
+
+<!-- ==================== STICKY PIXEL HUD BAR ==================== -->
+<header class="hud noprint">
+  <div class="hud-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg class="px-icon" width="24" height="24" viewBox="0 0 16 16">
+          <rect x="6" y="1" width="4" height="2" fill="#00f5d4"/>
+          <rect x="3" y="3" width="10" height="2" fill="#00f5d4"/>
+          <rect x="2" y="5" width="12" height="5" fill="#39ff14"/>
+          <rect x="4" y="6" width="3" height="2" fill="#0d0f1e"/>
+          <rect x="9" y="6" width="3" height="2" fill="#0d0f1e"/>
+          <rect x="4" y="10" width="8" height="3" fill="#ffd166"/>
+          <rect x="6" y="13" width="4" height="2" fill="#ff4d6d"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">NUTRI-CORE // PIXEL FARM LAB</div>
+        <div class="brand-sub">16-BIT TACTICAL FEED FORMULATOR OS</div>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-chip" id="hudAnimal">SAPI · PENGGEMUKAN</div>
+      <div class="hud-chip" id="hudPct">PORSI: 0%</div>
+      <div class="hud-chip warn" id="hudStatus">QUEST: IDLE</div>
+      <div class="hud-chip" id="hudCost">RP 0/HR</div>
+    </div>
+
+    <div class="hud-actions">
+      <button class="sm active-toggle" id="btnSfx" title="Toggle Efek Suara 8-Bit">♪ SFX:ON</button>
+      <button class="sm active-toggle" id="btnCrt" title="Toggle Scanline CRT">CRT:ON</button>
+      <button class="sm" id="btnTheme" title="Ganti Tema Cyber / Farm Day">TEMA</button>
+      <button class="sm" id="btnCompare">BANDINGKAN</button>
+      <button class="sm" id="btnSaveModal">RESEP (<span id="savedCount">0</span>)</button>
+      <button class="sm" id="btnGuide">? INFO</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==================== STEP NAVIGATOR ==================== -->
+  <nav class="stepper noprint" aria-label="Tahap Formulasi">
+    <button class="step-btn active" data-goto="sec-step1">
+      <span class="step-num">01</span>
+      <div><div class="px-hud" style="font-size:10px;color:var(--mute)">LANGKAH 1</div><div class="px-hud">PILIH KARAKTER TERNAK</div></div>
+    </button>
+    <button class="step-btn" data-goto="sec-step2">
+      <span class="step-num">02</span>
+      <div><div class="px-hud" style="font-size:10px;color:var(--mute)">LANGKAH 2</div><div class="px-hud">LAB FORMULASI RANSUM</div></div>
+    </button>
+    <button class="step-btn" data-goto="sec-step3">
+      <span class="step-num">03</span>
+      <div><div class="px-hud" style="font-size:10px;color:var(--mute)">LANGKAH 3</div><div class="px-hud">EKONOMI, MIXER & DAYA CERNA</div></div>
+    </button>
+  </nav>
+
+  <!-- ==================== STEP 1: KARAKTER TERNAK & PIXEL ARENA ==================== -->
+  <section id="sec-step1" class="px-card neon">
+    <div class="card-head">
+      <h2 class="card-title">[01] PILIH KARAKTER TERNAK & TARGET STATS</h2>
+      <span id="srcNote" class="muted" style="font-size:17px"></span>
+    </div>
+
+    <div class="step1-grid">
+      <div>
+        <label>Kategori Ternak</label>
+        <div class="cat-grid" id="catGrid"></div>
+
+        <div class="grid-2" style="margin-bottom:10px">
+          <div>
+            <label>Jenis Ternak</label>
+            <div class="pill-group" id="jnsPills"></div>
+          </div>
+          <div>
+            <label>Fase Pemeliharaan</label>
+            <div class="pill-group" id="fasePills"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="px-subbox">
+            <label id="lblBw">Bobot Badan (kg)</label>
+            <input type="range" id="bwRange" min="1" max="700" step="1" style="margin-bottom:6px">
+            <input type="number" id="bw" min="1" step="any" class="num">
+          </div>
+          <div class="px-subbox">
+            <label>Jumlah Ternak (ekor)</label>
+            <input type="range" id="popRange" min="1" max="500" step="1" value="10" style="margin-bottom:6px">
+            <input type="number" id="pop" min="1" value="10" class="num">
+          </div>
+          <div class="px-subbox" id="boxAdg">
+            <label>Target PBBH (Pertumbuhan)</label>
+            <select id="adg">
+              <option value="0.25">Lambat (0,25 kg/hr)</option>
+              <option value="0.5" selected>Sedang (0,50 kg/hr)</option>
+              <option value="0.75">Cepat (0,75 kg/hr)</option>
+              <option value="1">Sangat Cepat (1 kg/hr)</option>
+            </select>
+          </div>
+          <div class="px-subbox hid" id="boxIntake">
+            <label>Konsumsi Pakan (g/ekor/hr)</label>
+            <input type="range" id="intRange" min="10" max="300" step="5" style="margin-bottom:6px">
+            <input type="number" id="intManual" min="5" step="1" class="num">
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Pixel Farm Arena -->
+      <div class="arena-wrap">
+        <div class="arena-header">
+          <span>LIVE PIXEL FARM ARENA</span>
+          <span id="arenaRank">RANK: --</span>
+        </div>
+        <canvas id="farmCanvas" width="160" height="84"></canvas>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-family:var(--font-hud);font-size:10px;color:var(--ink-soft)">
+          <span id="arenaSpecies">SPECIES: SAPI</span>
+          <span id="arenaPop">HERD: 10 EKOR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Target Stats Harian -->
+    <div style="margin-top:14px">
+      <label>Target Stats Harian (Kebutuhan Nutrisi)</label>
+      <div class="target-strip" id="targetStrip"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2: LAB FORMULASI & PIXEL CHARTS ==================== -->
+  <section id="sec-step2" class="lab-layout">
+    <!-- Left: Optimizer & Mixer -->
+    <div class="px-card">
+      <div class="card-head">
+        <h2 class="card-title">[02] LAB FORMULASI RANSUM</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="sm" id="btnCatalog">+ KATALOG BAHAN</button>
+          <button class="sm" id="btnNorm">NORMALKAN 100%</button>
+          <button class="sm danger" id="btnClear">KOSONGKAN</button>
+        </div>
+      </div>
+
+      <div class="opt-bar noprint">
+        <select id="optMode" title="Strategi Optimasi">
+          <option value="cheap">Strategi: Termurah (Hemat Gold)</option>
+          <option value="balanced">Strategi: Gizi Seimbang (Balanced)</option>
+          <option value="forage" id="optForage">Strategi: Tinggi Hijauan (Eco)</option>
+        </select>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+          <input type="checkbox" id="useStockOnly" style="width:auto"> Stok Tersedia Saja
+        </label>
+        <button class="primary" id="btnAuto" style="margin-left:auto">⚡ AUTO-CRAFT RANSUM</button>
+      </div>
+
+      <div id="craftLoader" class="px-loader hid"><div id="craftLoaderFill" class="px-loader-fill"></div></div>
+
+      <!-- RPG NPC Diagnostic Box -->
+      <div id="npcDialogContainer"></div>
+
+      <!-- Active Ingredients List -->
+      <div id="mixList"></div>
+    </div>
+
+    <!-- Right: Pixel Charts & Segmented HP Bars -->
+    <div class="px-card">
+      <div class="card-head">
+        <h2 class="card-title">TELEMETRY & RPG STAT CHARTS</h2>
+        <span class="px-hud" id="totPorsiText" style="font-size:11px;color:var(--gold)">TOTAL: 0%</span>
+      </div>
+
+      <!-- Chart 1 & Chart 2 -->
+      <div class="viz-grid">
+        <div class="viz-card">
+          <h4>RPG STAT RADAR</h4>
+          <canvas id="radarCanvas" width="144" height="132" style="width:185px"></canvas>
+        </div>
+        <div class="viz-card">
+          <h4>KOMPOSISI GRUP (16-BIT)</h4>
+          <canvas id="donutCanvas" width="96" height="96" style="width:128px"></canvas>
+          <div id="donutLegend" style="margin-top:6px;font-size:15px;line-height:1.2"></div>
+        </div>
+      </div>
+
+      <!-- Chart 4: Pixel Arcade Power-Meters -->
+      <div id="ratioContainer"></div>
+
+      <!-- Chart 3: Segmented HP/MP Bars Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nutrisi</th>
+              <th class="num">Target</th>
+              <th class="num">Hasil</th>
+              <th>HP Bar</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="nutTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3: EKONOMI, BATCH MIXER & DAYA CERNA ==================== -->
+  <section id="sec-step3" class="px-card neon">
+    <div class="card-head">
+      <h2 class="card-title">[03] ANALISIS EKONOMI, MIXER & DAYA CERNA</h2>
+      <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select id="periodSel" style="width:auto">
+          <option value="7">7 Hari</option>
+          <option value="30" selected>30 Hari</option>
+          <option value="90">90 Hari</option>
+          <option value="custom">Kustom...</option>
+        </select>
+        <input type="number" id="periodCustom" class="hid num" min="1" value="45" style="width:74px">
+        <button class="sm" id="btnPrint">CETAK</button>
+        <button class="sm" id="btnCsv">EXPORT CSV</button>
+      </div>
+    </div>
+
+    <div id="step3Warn" class="npc-dialog hi hid">
+      <div class="npc-portrait" id="warnPortrait"></div>
+      <div>
+        <div class="npc-name">PERINGATAN SIMULASI</div>
+        <div class="npc-text">Ransum belum 100% valid. Anda tetap dapat mengintip simulasi biaya di bawah, namun sesuaikan nutrisi di Langkah 2 untuk mencapai <b>S-RANK</b>!</div>
+      </div>
+    </div>
+
+    <div id="step3Empty" class="px-subbox hid" style="text-align:center;padding:24px">
+      Tambahkan bahan atau klik <b>⚡ AUTO-CRAFT RANSUM</b> di Langkah 2 untuk melihat analisis biaya & adukan.
+    </div>
+
+    <div id="step3Content">
+      <!-- KPI Cards -->
+      <div class="grid-4" id="kpiGrid" style="margin-bottom:14px"></div>
+
+      <!-- Batch Mixer & Cost Driver -->
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="px-subbox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <div class="px-hud" style="font-size:12px;color:var(--cyan)">KALKULATOR ADUK PAKAN (BATCH)</div>
+            <div style="display:flex;gap:4px;align-items:center">
+              <button class="sm" data-batch="50">50</button>
+              <button class="sm" data-batch="100">100</button>
+              <button class="sm" data-batch="500">500</button>
+              <input type="number" id="batchKg" value="100" min="1" step="10" class="num" style="width:74px">
+              <span class="px-hud" style="font-size:11px">KG</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bahan</th><th class="num">Timbang (kg)</th><th class="num">Gram</th><th class="num">Biaya</th></tr></thead>
+              <tbody id="batchTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <!-- Chart 5: Pixel Cost Driver -->
+          <div class="px-subbox">
+            <div class="px-hud" style="font-size:12px;color:var(--cyan);margin-bottom:8px">ARCADE COST DRIVER (BIAYA TERBESAR)</div>
+            <div id="costDriverChart"></div>
+          </div>
+
+          <!-- Simulasi Feed Cost per Gain / ROI -->
+          <div class="px-subbox" id="fcgBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <div class="px-hud" style="font-size:12px;color:var(--gold)">SIMULASI FEED COST / GAIN & ROI</div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:16px" class="muted">Harga Jual/kg:</span>
+                <input type="number" id="sellPrice" value="55000" step="1000" class="num" style="width:104px">
+              </div>
+            </div>
+            <div id="fcgContent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resep Harian & Chart 6 Digestibility -->
+      <div class="grid-2">
+        <div class="px-subbox">
+          <div class="px-hud" style="font-size:12px;color:var(--cyan);margin-bottom:8px">RESEP TAKARAN HARIAN (AS-FED)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bahan</th><th class="num">Per Ekor (g)</th><th class="num">Semua (kg)</th><th class="num">Biaya/Hari</th></tr></thead>
+              <tbody id="dailyTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="px-subbox">
+          <div class="px-hud" style="font-size:12px;color:var(--cyan);margin-bottom:8px">DAYA CERNA (POWER CORE) & QUEST TIPS</div>
+          <div class="dig-grid" id="digRings"></div>
+          <ul id="digTips" style="margin:0;padding-left:20px;font-size:18px;color:var(--ink-soft)"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== MODAL: KATALOG BAHAN & CUSTOM ITEM ==================== -->
+<div class="modal-backdrop" id="modalCatalog">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>KATALOG ITEM PAKAN & STOK KANDANG</h3>
+      <button class="sm danger" data-close="modalCatalog">X TUTUP</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <input type="text" id="catSearch" placeholder="Cari bahan pakan..." style="flex:1 1 200px">
+        <select id="catFilter" style="width:auto">
+          <option value="ALL">Semua Grup</option>
+          <option value="H">Hijauan</option>
+          <option value="E">Sumber Energi</option>
+          <option value="P">Sumber Protein</option>
+          <option value="M">Mineral</option>
+          <option value="X">Bahan Sendiri</option>
+        </select>
+      </div>
+      <div class="table-wrap" style="max-height:300px;overflow-y:auto;margin-bottom:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>Stok</th><th>Bahan</th><th class="num">BK%</th><th class="num" id="thEnergi">TDN%</th>
+              <th class="num">PK%</th><th class="num">Ca%</th><th class="num">P%</th><th class="num">Harga</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="catTable"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary class="px-hud" style="cursor:pointer;font-size:12px;color:var(--green)">+ BUAT BAHAN BARU (CUSTOM ITEM)</summary>
+        <div class="grid-4" id="customForm" style="margin-top:10px"></div>
+        <button class="primary" id="btnAddCustom" style="margin-top:10px">SIMPAN CUSTOM ITEM</button>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SIMPAN / MUAT RESEP & JSON ==================== -->
+<div class="modal-backdrop" id="modalSave">
+  <div class="modal" style="max-width:620px">
+    <div class="modal-head">
+      <h3>SIMPAN / MUAT RESEP & BACKUP JSON</h3>
+      <button class="sm danger" data-close="modalSave">X TUTUP</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input type="text" id="recipeName" placeholder="Nama resep (mis: Sapi Hemat Gold)">
+        <button class="primary" id="btnSaveRecipe">SIMPAN</button>
+      </div>
+      <div id="savedList" style="margin-bottom:14px"></div>
+      <div style="display:flex;gap:8px;padding-top:10px;border-top:2px dashed var(--border-dim);flex-wrap:wrap">
+        <button class="sm" id="btnExportJson">EXPORT BACKUP JSON</button>
+        <label class="btn sm" style="margin:0;cursor:pointer">
+          IMPORT JSON <input type="file" id="importJson" accept=".json" style="display:none">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: BANDINGKAN RESEP ==================== -->
+<div class="modal-backdrop" id="modalCompare">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>KOMPARASI RESEP (VS MODE)</h3>
+      <button class="sm danger" data-close="modalCompare">X TUTUP</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2" style="margin-bottom:12px">
+        <div><label>Resep Player 1</label><select id="cmpA"></select></div>
+        <div><label>Resep Player 2</label><select id="cmpB"></select></div>
+      </div>
+      <div id="cmpResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PANDUAN & KAMUS ==================== -->
+<div class="modal-backdrop" id="modalGuide">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-head">
+      <h3>MANUAL GAME & KAMUS NUTRISI</h3>
+      <button class="sm danger" data-close="modalGuide">X TUTUP</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0"><b>3 LANGKAH CEPAT:</b> (1) Pilih Ternak, Fase, Bobot & Populasi → (2) Klik <b>⚡ AUTO-CRAFT RANSUM</b> atau atur porsi sendiri → (3) Cek Biaya, Batch Mixer & Daya Cerna.</p>
+      <div class="grid-2">
+        <div class="px-subbox"><b style="color:var(--cyan)">BK (Bahan Kering)</b><br>Bagian pakan tanpa air. Ruminansia dihitung berbasis BK agar adil antara hijauan basah & konsentrat kering.</div>
+        <div class="px-subbox"><b style="color:var(--cyan)">As-Fed (Timbang)</b><br>Berat aktual pakan segar yang ditimbang saat memberi makan di kandang.</div>
+        <div class="px-subbox"><b style="color:var(--gold)">TDN / EM</b><br>Energi pakan. TDN (%) untuk Ruminansia/Kuda/Kelinci; EM (kkal/kg) untuk Unggas.</div>
+        <div class="px-subbox"><b style="color:var(--green)">Lock 🔒 & Stok</b><br>Kunci bahan agar tidak diubah Auto-Craft. Centang stok di Katalog agar hanya memakai bahan yang Anda punya.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ==========================================================================
+   1. 8-BIT WEB AUDIO SYNTHESIZER (PURE JS, NO EXTERNAL FILES)
+   ========================================================================== */
+let sfxOn = true;
+let audioCtx = null;
+function playSfx(type = 'click') {
+  if (!sfxOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const tone = (freq, dur, delay = 0, wave = 'square', vol = 0.05) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = wave; o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + delay); o.stop(now + delay + dur);
+    };
+    if (type === 'click') tone(520, 0.045, 0, 'square', 0.04);
+    else if (type === 'add') { tone(440, 0.05, 0); tone(660, 0.07, 0.05); }
+    else if (type === 'powerup') { tone(523, 0.07, 0); tone(659, 0.07, 0.07); tone(784, 0.07, 0.14); tone(1046, 0.14, 0.21); }
+    else if (type === 'error') { tone(220, 0.09, 0, 'sawtooth', 0.05); tone(165, 0.12, 0.09, 'sawtooth', 0.05); }
+  } catch {}
+}
+
+/* ==========================================================================
+   2. DATABASE ILMIAH ASLI (100% DIPERTAHANKAN TANPA PERUBAHAN ANGKA)
+   ========================================================================== */
+const TERNAK = {
+  Unggas: {
+    'Ayam Petelur': { t: 'poul', u: 'minggu', fase: { Starter: [2800, 19, [.9, 1.1], [.6, .8], 6, 40, 400], Grower: [2600, 16, [.9, 1.1], [.6, .8], 6, 80, 1000], 'Layer/Produksi': [2650, 17, [3.3, 3.8], [.7, .9], 6, 110, 1600] } },
+    'Ayam Pedaging (Broiler)': { t: 'poul', u: 'hari', fase: { Starter: [3000, 22, [.9, 1.1], [.7, .9], 5, 50, 500], Finisher: [3100, 20, [.9, 1.1], [.7, .9], 5, 150, 1800] } },
+    'Bebek': { t: 'poul', u: 'minggu', fase: { Starter: [2900, 22, .65, .4, 5, 80, 700], Grower: [3000, 16, .6, .3, 5, 130, 1200], 'Layer/Produksi': [2850, 15, 2.75, .4, 6, 150, 1500] } },
+    'Mentog (Entok)': { t: 'poul', u: 'minggu', fase: { Starter: [2900, 22, .65, .4, 5, 80, 800], Grower: [3000, 16, .6, .3, 5, 150, 2000], Finisher: [3000, 15, .6, .3, 5, 200, 3000] } }
+  },
+  Ruminansia: {
+    Sapi: { t: 'rum', u: 'bulan', fase: { Penggemukan: 'EXCEL', Pemeliharaan: [2.2, 55, 9, .3, .2, null, 400], Bunting: [2.5, 60, 11, .4, .25, null, 450], Laktasi: [3.3, 65, 15, .6, .38, null, 500] } },
+    Kambing: { t: 'rum', u: 'bulan', fase: { Pemeliharaan: [3, 55, 9, .3, .2, null, 30], Penggemukan: [3.5, 65, 14, .5, .3, null, 25], Bunting: [3.2, 60, 11, .4, .25, null, 35], Laktasi: [4, 68, 15, .6, .4, null, 40] } },
+    Domba: { t: 'rum', u: 'bulan', fase: { Pemeliharaan: [2.5, 55, 9.5, .3, .2, null, 35], Penggemukan: [3.5, 70, 14, .45, .25, null, 30], Bunting: [3, 60, 11, .4, .25, null, 45], Laktasi: [4, 68, 15, .5, .3, null, 50] } }
+  },
+  Kuda: {
+    Kuda: { t: 'hind', u: 'bulan', fase: { Pemeliharaan: [2, 55, 8, .3, .2, null, 450], 'Kerja ringan': [2.5, 60, 10, .3, .2, null, 450], Bunting: [2.2, 58, 11, .4, .3, null, 500], Laktasi: [3, 65, 14, .5, .3, null, 500], Pertumbuhan: [2.5, 65, 14, .5, .3, null, 250] } }
+  },
+  Kelinci: {
+    Kelinci: { t: 'rab', u: 'minggu', fase: { Pertumbuhan: [5.5, 65, 16, .5, .3, 12, 1.5], Pemeliharaan: [4, 55, 14, .5, .3, 12, 2.5], Bunting: [5.5, 60, 16, .8, .5, 12, 3], Laktasi: [8, 66, 18, 1.1, .8, 12, 3.2] } }
+  }
+};
+
+const ADG = [.25, .5, .75, 1];
+const SAPI_TBL = {
+  250: [[5.8, 2.7, 486, 12, 14], [6.2, 3.3, 564, 13, 14], [6.5, 3.9, 644, 18, 14], [6.6, 4.5, 724, 23, 14]],
+  300: [[6.7, 3.1, 526, 13, 16], [7.1, 3.8, 604, 14, 16], [7.4, 4.5, 717, 17, 16], [7.6, 5.2, 764, 21, 16]],
+  350: [[7.4, 3.5, 557, 15, 18], [8, 4.3, 637, 15, 18], [8.3, 5, 717, 15, 18], [8.5, 5.8, 797, 18, 18]],
+  400: [[8.3, 3.9, 579, 15, 19], [8.8, 4.7, 657, 15, 19], [9.2, 5.6, 739, 16, 19], [9.4, 6.5, 819, 18, 19]]
+};
+
+function mk(a, t) {
+  return t === 'poul'
+    ? { n: a[0], g: a[1], pr: a[2], bk: 100, e: a[3], pk: a[4], sk: a[5], ca: a[6], p: a[7], lim: null, t: 'poul' }
+    : { n: a[0], g: a[1], pr: a[2], bk: a[3], e: a[4], pk: a[5], ca: a[6], p: a[7], lim: a[8], sk: a[9], t: 'rum' };
+}
+
+const BAHAN_RUM = [
+  ['Rumput gajah', 'H', 700, 21, 50, 8.3, .53, .39, 80, 32],
+  ['Rumput benggala', 'H', 300, 21, 52, 7.7, .4, .22, 80, 32],
+  ['Rumput ruzi', 'H', 100, 21, 47, 7.5, .4, .21, 45, 32],
+  ['Rumput para', 'H', 150, 21.5, 51, 7.1, .3, .2, 45, 31],
+  ['Rumput rhodes', 'H', 275, 20, 50, 7, .54, .2, 45, 32],
+  ['Lamtoro', 'H', 300, 29, 77, 23.4, 2.06, .02, 20, 17],
+  ['Gamal', 'H', 500, 22, 60, 21, 1, .2, 10, 18],
+  ['Rumput odot', 'H', 250, 20, 65, 13, .5, .4, 80, 28],
+  ['Jagung kuning', 'E', 7000, 86, 80, 10, .54, .11, 40, 2.5],
+  ['Pollard', 'E', 4000, 86, 86, 15, .11, .9, 35, 8],
+  ['Bekatul', 'E', 3800, 86, 85, 13, .05, .16, 40, 11],
+  ['Dedak halus', 'E', 3500, 86, 81, 8.2, .12, 1.51, 15, 12],
+  ['Onggok', 'E', 1100, 85.69, 69, 1.55, .15, .15, 30, 8],
+  ['Molasses', 'E', 9500, 33, 50, 4.8, .69, .05, 10, 0],
+  ['Dedak kasar', 'E', 1500, 86, 14, 7.6, .23, 1.28, 15, 25],
+  ['Bungkil kedelai', 'P', 6500, 86, 80, 10.3, .03, .26, 10, 6],
+  ['Bungkil kacang tanah', 'P', 4100, 86, 65, 56.3, .2, .61, 25, 8],
+  ['Bungkil kelapa sawit', 'P', 3000, 88, 65, 14, .24, .5, 20, 18],
+  ['Tepung biji kapuk', 'P', 2200, 88, 60, 31.7, .25, .5, 10, 20],
+  ['Tepung biji kedelai', 'P', 6500, 86, 80, 37.7, .28, .66, 30, 6],
+  ['Kapur (CaCO3)', 'M', 1000, 99, 0, 0, 38, 0, 3, 0],
+  ['DCP (Dikalsium fosfat)', 'M', 6000, 98, 0, 0, 22, 18.65, 3, 0]
+].map(a => mk(a, 'rum'));
+
+const BAHAN_UNGGAS = [
+  ['Jagung kuning', 'E', 4000, 3370, 8.6, 3, .02, .1],
+  ['Sorgum', 'E', 5000, 3250, 10, 2, .03, .1],
+  ['Dedak halus', 'E', 3000, 2250, 8, 12, .12, .21],
+  ['Bekatul', 'E', 3500, 2860, 10, 5, .04, .16],
+  ['Dedak jagung', 'E', 3500, 2950, 10.6, 5, .04, .15],
+  ['Beras pecah kulit', 'E', 3500, 2660, 8, 9, .09, .04],
+  ['Tepung singkong', 'E', 3000, 2970, 1.5, 2, .18, .09],
+  ['Pollard', 'E', 5000, 1300, 15, 10, .14, .32],
+  ['Minyak tumbuhan', 'E', 6250, 8950, 0, 0, 0, 0],
+  ['Bungkil kedelai', 'P', 6000, 2240, 42, 6, .29, .65],
+  ['Bungkil kelapa', 'P', 5000, 2200, 18.5, 15, .2, .57],
+  ['Bungkil kacang tanah', 'P', 6500, 2200, 42, 17, .2, .2],
+  ['Tepung ikan (Ancovetta)', 'P', 8000, 2850, 50, 1, 4, 2.6],
+  ['Tepung ikan (Herring)', 'P', 8000, 2640, 72, 1, 2, 1.5],
+  ['MBM', 'P', 6000, 2200, 52, 2.8, 10, 5.1],
+  ['CaCO3', 'M', 1000, 0, 0, 0, 40, 0],
+  ['DCP', 'M', 1300, 0, 0, 0, 22, 18.65],
+  ['Tepung tulang', 'M', 2500, 818, 12, 2.3, 26, 13.5]
+].map(a => mk(a, 'poul'));
+
+const GRP = { H: 'Hijauan', E: 'Energi', P: 'Protein', M: 'Mineral', X: 'Kustom' };
+const GRP_COLOR = { H: '#39ff14', E: '#ffd166', P: '#00f5d4', M: '#9b5de5', X: '#ff4d6d' };
+const TOL = { e: 2, pk: 2, ca: .25, p: .25 };
+
+/* ==========================================================================
+   3. PIXEL ART 16x16 SVG ICONS (PURE <rect> PIXELS)
+   ========================================================================== */
+const PX_CAT_SVG = {
+  Unggas: `<svg class="px-icon" width="28" height="28" viewBox="0 0 16 16"><rect x="6" y="2" width="2" height="2" fill="#ff4d6d"/><rect x="5" y="4" width="5" height="4" fill="#ffd166"/><rect x="10" y="5" width="2" height="2" fill="#ff8800"/><rect x="7" y="5" width="1" height="1" fill="#0d0f1e"/><rect x="3" y="8" width="8" height="4" fill="#ffd166"/><rect x="2" y="7" width="2" height="3" fill="#ff8800"/><rect x="5" y="12" width="1" height="2" fill="#ff8800"/><rect x="8" y="12" width="1" height="2" fill="#ff8800"/></svg>`,
+  Ruminansia: `<svg class="px-icon" width="28" height="28" viewBox="0 0 16 16"><rect x="2" y="3" width="2" height="2" fill="#ffd166"/><rect x="12" y="3" width="2" height="2" fill="#ffd166"/><rect x="3" y="5" width="10" height="6" fill="#eef6ff"/><rect x="5" y="6" width="2" height="2" fill="#0d0f1e"/><rect x="9" y="6" width="2" height="2" fill="#0d0f1e"/><rect x="4" y="10" width="8" height="3" fill="#ff99aa"/><rect x="6" y="11" width="1" height="1" fill="#0d0f1e"/><rect x="9" y="11" width="1" height="1" fill="#0d0f1e"/></svg>`,
+  Kuda: `<svg class="px-icon" width="28" height="28" viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="2" fill="#b45309"/><rect x="5" y="4" width="6" height="3" fill="#d97706"/><rect x="10" y="5" width="3" height="3" fill="#d97706"/><rect x="8" y="5" width="1" height="1" fill="#0d0f1e"/><rect x="4" y="7" width="6" height="5" fill="#d97706"/><rect x="3" y="5" width="2" height="5" fill="#78350f"/><rect x="4" y="12" width="2" height="2" fill="#78350f"/><rect x="8" y="12" width="2" height="2" fill="#78350f"/></svg>`,
+  Kelinci: `<svg class="px-icon" width="28" height="28" viewBox="0 0 16 16"><rect x="4" y="1" width="2" height="5" fill="#eef6ff"/><rect x="10" y="1" width="2" height="5" fill="#eef6ff"/><rect x="5" y="2" width="1" height="3" fill="#ff99aa"/><rect x="10" y="2" width="1" height="3" fill="#ff99aa"/><rect x="3" y="6" width="10" height="7" fill="#eef6ff"/><rect x="5" y="8" width="2" height="2" fill="#ff4d6d"/><rect x="9" y="8" width="2" height="2" fill="#ff4d6d"/><rect x="7" y="10" width="2" height="1" fill="#ff99aa"/></svg>`
+};
+
+const PX_NPC_SVG = `<svg class="px-icon" width="40" height="40" viewBox="0 0 16 16">
+  <rect x="4" y="1" width="8" height="2" fill="#00f5d4"/>
+  <rect x="3" y="3" width="10" height="2" fill="#00f5d4"/>
+  <rect x="4" y="5" width="8" height="5" fill="#ffd6a5"/>
+  <rect x="5" y="6" width="2" height="2" fill="#0d0f1e"/>
+  <rect x="9" y="6" width="2" height="2" fill="#0d0f1e"/>
+  <rect x="6" y="9" width="4" height="1" fill="#b45309"/>
+  <rect x="3" y="10" width="10" height="5" fill="#eef6ff"/>
+  <rect x="7" y="11" width="2" height="4" fill="#39ff14"/>
+</svg>`;
+
+/* ==========================================================================
+   4. STATE & STORAGE
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 0) => (isFinite(v) ? v : 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+let state = { kat: 'Ruminansia', jns: 'Sapi', fase: 'Penggemukan', bw: 300, adg: 0.5, pop: 10, intManual: 110 };
+let mix = [];
+let custom = JSON.parse(localStorage.getItem('nc_px_custom') || '[]');
+let savedRecipes = JSON.parse(localStorage.getItem('nc_px_recipes') || '[]');
+let unavailable = new Set(JSON.parse(localStorage.getItem('nc_px_unavail') || '[]'));
+
+function saveStorage() {
+  localStorage.setItem('nc_px_custom', JSON.stringify(custom));
+  localStorage.setItem('nc_px_recipes', JSON.stringify(savedRecipes));
+  localStorage.setItem('nc_px_unavail', JSON.stringify([...unavailable]));
+  $('savedCount').textContent = savedRecipes.length;
+}
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('toastWrap').appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+/* ==========================================================================
+   5. KALKULASI ILMIAH ASLI (IDENTIK)
+   ========================================================================== */
+const lerp = (a, b, t) => a + (b - a) * t;
+function interpSapi(bw, adg) {
+  const bs = [250, 300, 350, 400];
+  const B = Math.min(Math.max(bw, 250), 400);
+  const i = Math.min(Math.floor((B - 250) / 50), 2);
+  const tb = (B - bs[i]) / 50;
+  const A = Math.min(Math.max(adg, .25), 1);
+  const j = Math.min(Math.floor((A - .25) / .25), 2);
+  const ta = (A - ADG[j]) / .25;
+  return [0, 1, 2, 3, 4].map(k =>
+    lerp(lerp(SAPI_TBL[bs[i]][j][k], SAPI_TBL[bs[i]][j + 1][k], ta),
+         lerp(SAPI_TBL[bs[i + 1]][j][k], SAPI_TBL[bs[i + 1]][j + 1][k], ta), tb)
+  );
+}
+const rng = (v, tol) => Array.isArray(v) ? { min: v[0], max: v[1] } : { min: v, max: v + tol };
+function spNow(s = state) { return TERNAK[s.kat][s.jns]; }
+function pool(t = spNow().t) {
+  return t === 'poul' ? BAHAN_UNGGAS.concat(custom.filter(c => c.t === 'poul')) : BAHAN_RUM.concat(custom.filter(c => c.t !== 'poul'));
+}
+function kebutuhan(s = state) {
+  const sp = spNow(s), f = sp.fase[s.fase];
+  if (sp.t === 'poul') {
+    const intake = s.intManual > 0 ? s.intManual : f[5];
+    return { bk: intake / 1000, e: { min: f[0], max: f[0] * 1.05 }, pk: rng(f[1], TOL.pk), ca: rng(f[2], TOL.ca), p: rng(f[3], TOL.p), sk: { min: 0, max: f[4] } };
+  }
+  if (f === 'EXCEL') {
+    const [bk, tdn, pk, ca, p] = interpSapi(s.bw, s.adg);
+    return { bk, e: rng(tdn / bk * 100, TOL.e), pk: rng(pk / bk / 10, TOL.pk), ca: rng(ca / bk / 10, TOL.ca), p: rng(p / bk / 10, TOL.p), sk: null };
+  }
+  return { bk: f[0] / 100 * s.bw, e: rng(f[1], TOL.e), pk: rng(f[2], TOL.pk), ca: rng(f[3], TOL.ca), p: rng(f[4], TOL.p), sk: f[5] ? { min: f[5], max: Infinity } : null };
+}
+function komposisi(mList = mix) {
+  const tot = mList.reduce((a, m) => a + m.p, 0), d = tot || 1, c = {};
+  ['e', 'pk', 'sk', 'ca', 'p'].forEach(k => c[k] = mList.reduce((a, m) => a + m.p * (m.g[k] || 0), 0) / d);
+  const gt = {}, grpSum = { H: 0, E: 0, P: 0, M: 0, X: 0 };
+  mList.forEach(m => {
+    gt[m.g.g === 'H' ? 'H' : 'K'] = (gt[m.g.g === 'H' ? 'H' : 'K'] || 0) + m.p;
+    grpSum[m.g.g] = (grpSum[m.g.g] || 0) + m.p;
+  });
+  return { tot, c, gt, grpSum, h: tot ? (gt.H || 0) / tot * 100 : 0 };
+}
+const NM = { e: ['', ''], pk: ['Protein Kasar', '%'], sk: ['Serat Kasar', '%'], ca: ['Kalsium', '%'], p: ['Fosfor', '%'] };
+const labelNut = t => ({ ...NM, e: t === 'poul' ? ['Energi Metabolis', 'kkal/kg'] : ['TDN', '%'] });
+
+function validasi(s = state, mList = mix) {
+  const sp = spNow(s), R = kebutuhan(s), K = komposisi(mList), L = labelNut(sp.t), P = pool(sp.t);
+  const items = [], pesan = [];
+  ['e', 'pk', 'sk', 'ca', 'p'].forEach(k => {
+    const r = R[k]; if (!r) return;
+    const v = K.c[k], dp = k === 'e' && sp.t === 'poul' ? 0 : 2;
+    let st = 'ok';
+    if (!mList.length || K.tot === 0) st = 'idle';
+    else if (v < r.min - .005) st = 'lo';
+    else if (v > r.max + .005) st = 'hi';
+    items.push({ k, lab: L[k][0], u: L[k][1], v, r, st, dp });
+    if (st === 'lo' || st === 'hi') pesan.push(saran(k, st, r, v, L[k], mList, P, dp));
+  });
+  if (mList.length && Math.abs(K.tot - 100) > .05) {
+    pesan.unshift({
+      st: K.tot > 100 ? 'hi' : 'lo',
+      txt: `Total porsi ${fmt(K.tot, 1)}%. ${K.tot > 100 ? 'Kurangi' : 'Tambah'} ${fmt(Math.abs(K.tot - 100), 1)}% atau klik Normalkan 100%.`,
+      action: 'norm'
+    });
+  }
+  mList.forEach(m => {
+    if (!m.g.lim || !K.gt) return;
+    const gtot = K.gt[m.g.g === 'H' ? 'H' : 'K'], sh = m.p / gtot * 100;
+    if (sh > m.g.lim + .05) pesan.push({ st: 'hi', txt: `${m.g.n} ${fmt(sh, 1)}% dari grupnya (maks ${m.g.lim}%). Kurangi porsinya.` });
+  });
+  if (!mList.length) pesan.push({ st: 'lo', txt: 'Mixer masih kosong! Klik "⚡ AUTO-CRAFT RANSUM" atau pilih dari Katalog.' });
+  return { items, pesan, R, K, sp, valid: mList.length > 0 && !pesan.length };
+}
+
+function saran(k, st, r, v, [lab, u], mList, pool0, dp) {
+  const P = ['ca', 'p'].includes(k) ? pool0 : pool0.filter(i => i.g !== 'M');
+  const gap = st === 'lo' ? r.min - v : v - r.max, val = i => i[k] || 0;
+  const used = mList.filter(m => m.p > 0).map(m => m.g);
+  const asc = [...used].sort((a, b) => val(a) - val(b)), desc = [...asc].reverse();
+  const best = [...P].sort((a, b) => val(b) - val(a));
+  const worst = [...P].filter(i => !used.includes(i)).sort((a, b) => val(a) - val(b));
+  const addObjs = (st === 'lo' ? best.filter(i => val(i) > v) : worst.filter(i => val(i) < v)).slice(0, 2);
+  const add = addObjs.map(i => i.n);
+  const cut = (st === 'lo' ? asc.filter(i => val(i) < v) : desc.filter(i => val(i) > v))[0];
+  return {
+    st,
+    txt: `${lab} ${st === 'lo' ? 'kurang' : 'berlebih'} ${fmt(gap, dp)} ${u}. ${add.length ? 'Tambah ' + add.join(' / ') + (cut ? ', kurangi ' + cut.n : '') + '.' : (cut ? 'Kurangi ' + cut.n + '.' : '')}`,
+    suggest: addObjs[0] || null
+  };
+}
+
+function kecernaan(t, c, h) {
+  const cl = (x, a, b) => Math.min(Math.max(x, a), b);
+  const lucas = pk => pk > 0 ? cl((.929 * pk - 3.48) / pk * 100, 0, 95) : 0;
+  if (t === 'rum') return { items: [['Bahan Kering', cl(c.e - (h < 25 ? 4 : 0), 30, 85)], ['Protein', lucas(c.pk)], ['Energi (TDN)', c.e]], tips: ['Cacah hijauan 3–5 cm; konsentrat digiling kasar.', 'Beri hijauan dulu, konsentrat 30 menit kemudian; 2–3× sehari.', 'Air minum bebas; hijauan ≥ 30% BK agar rumen stabil.'] };
+  if (t === 'hind') return { items: [['Bahan Kering', cl(c.e * .95, 30, 80)], ['Protein', lucas(c.pk) * .95], ['Energi (TDN)', c.e]], tips: ['Beri porsi kecil, 3–4× sehari.', 'Hijauan/hay sebelum biji-bijian.', 'Air minum bersih selalu tersedia.'] };
+  if (t === 'rab') return { items: [['Bahan Kering', cl(85 - c.sk, 55, 85)], ['Protein', cl(88 - .6 * c.sk, 60, 88)], ['Energi (TDN)', c.e]], tips: ['Pelet 3–4 mm lebih efisien daripada tepung.', 'Beri 2× sehari; serat cukup mencegah diare.', 'Air minum nipple, ganti tiap hari.'] };
+  return { items: [['Bahan Kering', cl(84 - 2 * Math.max(0, c.sk - 3), 55, 88)], ['Protein', cl(86 - 1.5 * Math.max(0, c.sk - 3), 60, 88)], ['Energi (ME/GE)', cl(c.e / 42, 40, 85)]], tips: ['Bentuk crumble/pelet lebih mudah dicerna; tepung halus berdebu.', 'Beri 2–3× sehari, air bersih 1,8–2× jumlah pakan.', 'Serat kasar tinggi menurunkan kecernaan; jaga ≤ batas fase.'] };
+}
+
+function ekonomi(V, mList, pop, hari, t) {
+  const B = V.R.bk, tot = V.K.tot || 1;
+  const rows = mList.filter(m => m.p > 0).map(m => {
+    const bkK = B * m.p / tot, fed = t === 'poul' ? bkK : bkK / (m.g.bk / 100);
+    return { n: m.g.n, g: m.g.g, p: m.p, bkK, fed, pr: m.pr, cost: fed * m.pr };
+  });
+  const fed = rows.reduce((a, r) => a + r.fed, 0), cost = rows.reduce((a, r) => a + r.cost, 0);
+  return { rows, fed, cost, perKg: fed ? cost / fed : 0, total: cost * pop * hari };
+}
+
+/* ==========================================================================
+   6. PIXEL ART RENDERERS (LIVE FARM ARENA, BRESENHAM RADAR, PIXEL DONUT, GAUGES)
+   ========================================================================== */
+// 12x9 Pixel Matrices for Animals
+const SPRITES = {
+  Sapi: [
+    '..Y......Y..',
+    '.WWWWWWWWWW.',
+    'WWKWWWWWWKWW',
+    'WWWWWWWWWWWW',
+    'WWKKWWWWKKWW',
+    '.WWPPPPPPWW.',
+    '.WWPWWWWPWW.',
+    '..WW....WW..',
+    '..KK....KK..'
+  ],
+  Kambing: [
+    '.Y........Y.',
+    '..GGGGGGGG..',
+    '.GGKGGGGKGG.',
+    '.GGGGGGGGGG.',
+    '..GGGGGGGG..',
+    '...GGWWGG...',
+    '...GG..GG...',
+    '...KK..KK...'
+  ],
+  Domba: [
+    '..WWWWWWWW..',
+    '.WWWWWWWWWW.',
+    'WWKKKKKKKKWW',
+    'WWKWKKKKWKWW',
+    '.WWWWWWWWWW.',
+    '..WWWWWWWW..',
+    '...KK..KK...',
+    '...KK..KK...'
+  ],
+  Kuda: [
+    '.....BB.....',
+    '....BBBB....',
+    '...BBKBBBB..',
+    '..BBBBBBBB..',
+    '.BB.BBBBBB..',
+    '.B..BBBBBB..',
+    '....BB..BB..',
+    '....KK..KK..'
+  ],
+  Kelinci: [
+    '..WW....WW..',
+    '..WP....PW..',
+    '..WW....WW..',
+    '.WWWWWWWWWW.',
+    '.WWPWWWWPWW.',
+    '.WWWWPPWWWW.',
+    '..WWWWWWWW..',
+    '..WW....WW..'
+  ],
+  Ayam: [
+    '....RR......',
+    '...YYYY.....',
+    '..YYKYYOO...',
+    '..YYYYYY....',
+    '.OYYYYYYY...',
+    '..YYYYYY....',
+    '...O..O.....',
+    '..OO..OO....'
+  ],
+  Bebek: [
+    '....GGGG....',
+    '...GGKGGYY..',
+    '...GGGGGG...',
+    '..WWWWWWWW..',
+    '.WWWWWWWWWW.',
+    '..WWWWWWWW..',
+    '...OO..OO...'
+  ]
+};
+const PAL = { W: '#eef6ff', K: '#111827', P: '#ff99aa', Y: '#ffd166', G: '#cbd5e1', B: '#d97706', R: '#ff4d6d', O: '#ff8800' };
+
+let animTick = 0;
+let lastValidStatus = 'idle'; // 'ok', 'warn', 'idle'
+
+function drawSprite(ctx, mat, x, y, scale = 2, blink = false) {
+  for (let r = 0; r < mat.length; r++) {
+    for (let c = 0; c < mat[r].length; c++) {
+      let ch = mat[r][c];
+      if (ch === '.') continue;
+      if (blink && ch === 'K' && r <= 3) ch = 'W';
+      ctx.fillStyle = PAL[ch] || '#fff';
+      ctx.fillRect(Math.floor(x + c * scale), Math.floor(y + r * scale), scale, scale);
+    }
+  }
+}
+
+function drawFarmArena() {
+  const cv = $('farmCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const W = cv.width, H = cv.height;
+
+  // Sky
+  ctx.fillStyle = isLight ? '#bae6fd' : '#0b1026';
+  ctx.fillRect(0, 0, W, 52);
+
+  // Stars or Pixel Clouds
+  ctx.fillStyle = isLight ? '#ffffff' : '#00f5d4';
+  for (let i = 0; i < 8; i++) {
+    const sx = (i * 23 + Math.floor(animTick / 8) * (isLight ? 1 : 0)) % W;
+    const sy = 6 + (i * 11) % 24;
+    if (isLight) ctx.fillRect(sx, sy, 14, 5);
+    else if ((animTick + i) % 12 > 2) ctx.fillRect(sx, sy, 2, 2);
+  }
+
+  // Cyber Horizon & Ground
+  ctx.fillStyle = isLight ? '#4ade80' : '#112a2e';
+  ctx.fillRect(0, 52, W, H - 52);
+  ctx.fillStyle = isLight ? '#16a34a' : '#00f5d4';
+  ctx.fillRect(0, 52, W, 2);
+
+  // Perspective pixel grid lines on floor
+  ctx.fillStyle = isLight ? 'rgba(22,163,74,0.25)' : 'rgba(0,245,212,0.18)';
+  for (let gx = 0; gx < W; gx += 16) ctx.fillRect(gx, 54, 1, H - 54);
+  ctx.fillRect(0, 66, W, 1);
+
+  // Pick sprite
+  const key = state.jns.includes('Ayam') ? 'Ayam' : (state.jns === 'Mentog (Entok)' ? 'Bebek' : (SPRITES[state.jns] ? state.jns : 'Sapi'));
+  const mat = SPRITES[key];
+  const bounce = Math.floor(animTick / 10) % 2 === 0 ? 0 : -2;
+  const blink = animTick % 45 > 42;
+
+  // Mini herd based on population
+  const extras = Math.min(4, Math.floor(Math.log10(Math.max(1, state.pop)) * 1.8));
+  const positions = [[16, 48], [122, 48], [38, 56], [104, 56]];
+  for (let e = 0; e < extras; e++) {
+    const [ex, ey] = positions[e];
+    drawSprite(ctx, mat, ex, ey + ((e + Math.floor(animTick / 12)) % 2), 1, false);
+  }
+
+  // Main Hero Animal
+  const hx = 62, hy = 38 + bounce;
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(hx + 3, 62, 22, 4);
+  drawSprite(ctx, mat, hx, hy, 2, blink);
+
+  // Status Bubble above head
+  const bx = 54, by = 8;
+  ctx.fillStyle = isLight ? '#1e293b' : '#161a30';
+  ctx.fillRect(bx, by, 54, 15);
+  ctx.strokeStyle = lastValidStatus === 'ok' ? '#39ff14' : (lastValidStatus === 'warn' ? '#ffd166' : '#00f5d4');
+  ctx.lineWidth = 1;
+  ctx.strokeRect(bx + 0.5, by + 0.5, 53, 14);
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.font = 'bold 8px monospace';
+  ctx.textAlign = 'center';
+  const txt = lastValidStatus === 'ok' ? 'S-RANK!' : (lastValidStatus === 'warn' ? '! CHECK' : '? EMPTY');
+  ctx.fillText(txt, bx + 27, by + 10);
+
+  // Pixel Sparkles when S-RANK
+  if (lastValidStatus === 'ok') {
+    ctx.fillStyle = '#ffd166';
+    const px1 = 44 + (animTick % 8), py1 = 28 - (animTick % 6);
+    const px2 = 108 - (animTick % 7), py2 = 30 - (animTick % 5);
+    ctx.fillRect(px1, py1, 2, 2);
+    ctx.fillRect(px2, py2, 2, 2);
+  }
+}
+
+// Bresenham Pixel Line helper
+function pxLine(ctx, x0, y0, x1, y1, color) {
+  ctx.fillStyle = color;
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  let dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx - dy;
+  while (true) {
+    ctx.fillRect(x0, y0, 1, 1);
+    if (x0 === x1 && y0 === y1) break;
+    let e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x0 += sx; }
+    if (e2 < dx) { err += dx; y0 += sy; }
+  }
+}
+
+// Chart 1: Pixel RPG Stat Radar
+function renderPixelRadar(V) {
+  const cv = $('radarCanvas'), ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const items = V.items, n = items.length;
+  const cx = 72, cy = 66, rMax = 44;
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  const getPts = vals => vals.map((val, i) => {
+    const ang = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const rad = Math.min(Math.max(val, 0), 1.25) / 1.25 * rMax;
+    return [Math.round(cx + rad * Math.cos(ang)), Math.round(cy + rad * Math.sin(ang))];
+  });
+
+  // Outer web & axes
+  const outer = getPts(items.map(() => 1.25));
+  const target = getPts(items.map(() => 1.0));
+  for (let i = 0; i < n; i++) {
+    pxLine(ctx, cx, cy, outer[i][0], outer[i][1], isLight ? '#94a3b8' : '#2f3b66');
+    pxLine(ctx, outer[i][0], outer[i][1], outer[(i + 1) % n][0], outer[(i + 1) % n][1], isLight ? '#94a3b8' : '#2f3b66');
+    pxLine(ctx, target[i][0], target[i][1], target[(i + 1) % n][0], target[(i + 1) % n][1], '#16a34a');
+  }
+
+  // Actual Polygon
+  const actualVals = items.map(it => it.st === 'idle' ? 0 : it.v / (it.r.min || it.r.max || 1));
+  const actual = getPts(actualVals);
+  ctx.fillStyle = isLight ? 'rgba(2,132,199,0.28)' : 'rgba(0,245,212,0.28)';
+  ctx.beginPath();
+  actual.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+  ctx.closePath(); ctx.fill();
+  for (let i = 0; i < n; i++) {
+    pxLine(ctx, actual[i][0], actual[i][1], actual[(i + 1) % n][0], actual[(i + 1) % n][1], isLight ? '#0284c7' : '#00f5d4');
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(actual[i][0] - 1, actual[i][1] - 1, 3, 3);
+  }
+
+  // Pixel Labels
+  ctx.fillStyle = isLight ? '#1e293b' : '#eef6ff';
+  ctx.font = 'bold 9px monospace';
+  ctx.textAlign = 'center';
+  items.forEach((it, i) => {
+    const ang = (Math.PI * 2 * i / n) - Math.PI / 2;
+    const lx = cx + (rMax + 13) * Math.cos(ang), ly = cy + (rMax + 11) * Math.sin(ang) + 3;
+    const lab = it.k === 'e' ? (V.sp.t === 'poul' ? 'EM' : 'TDN') : it.k.toUpperCase();
+    ctx.fillText(lab, lx, ly);
+  });
+}
+
+// Chart 2: True 16-Bit Pixel-Rasterized Donut
+function renderPixelDonut(V) {
+  const cv = $('donutCanvas'), ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const sum = V.K.grpSum, tot = V.K.tot || 0;
+  const cx = 48, cy = 48, rOut = 40, rIn = 20;
+  const keys = Object.keys(GRP).filter(g => (sum[g] || 0) > 0);
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  let ranges = [], acc = 0;
+  keys.forEach(g => {
+    const frac = sum[g] / (tot || 1);
+    ranges.push({ g, start: acc, end: acc + frac * Math.PI * 2, color: GRP_COLOR[g] });
+    acc += frac * Math.PI * 2;
+  });
+
+  // Pixel-by-pixel rasterization (step 2px for crisp 16-bit look)
+  for (let y = 0; y < cv.height; y += 2) {
+    for (let x = 0; x < cv.width; x += 2) {
+      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+      if (d >= rIn && d <= rOut) {
+        if (!tot) {
+          ctx.fillStyle = isLight ? '#cbd5e1' : '#2f3b66';
+          ctx.fillRect(x, y, 2, 2);
+        } else {
+          let ang = Math.atan2(dy, dx) + Math.PI / 2;
+          if (ang < 0) ang += Math.PI * 2;
+          const seg = ranges.find(r => ang >= r.start && ang <= r.end) || ranges[ranges.length - 1];
+          ctx.fillStyle = seg ? seg.color : '#2f3b66';
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }
+  }
+
+  $('donutLegend').innerHTML = keys.length
+    ? keys.map(g => `<span style="display:inline-flex;align-items:center;gap:4px;margin:0 4px"><i style="width:8px;height:8px;background:${GRP_COLOR[g]};display:inline-block;border:1px solid #000"></i>${GRP[g]} ${fmt(sum[g] / tot * 100, 0)}%</span>`).join('')
+    : '<span class="muted">Kosong</span>';
+}
+
+// Chart 6: Pixel Power-Core Gauge
+function drawPixelGauge(canvas, pct) {
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = 24, cy = 24, rOut = 20, rIn = 12;
+  const maxAng = (Math.min(pct, 100) / 100) * Math.PI * 2;
+  const col = pct >= 70 ? '#39ff14' : (pct >= 55 ? '#00f5d4' : '#ffd166');
+  for (let y = 0; y < 48; y += 2) {
+    for (let x = 0; x < 48; x += 2) {
+      const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+      if (d >= rIn && d <= rOut) {
+        let ang = Math.atan2(dy, dx) + Math.PI / 2;
+        if (ang < 0) ang += Math.PI * 2;
+        ctx.fillStyle = ang <= maxAng ? col : '#2f3b66';
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+  }
+  ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'light' ? '#1e293b' : '#eef6ff';
+  ctx.font = 'bold 10px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(Math.round(pct) + '%', 24, 27);
+}
+
+/* ==========================================================================
+   7. MULTI-MODE OPTIMIZER (WITH ANIMATED PIXEL LOADER)
+   ========================================================================== */
+function runOptimizer(silent = false) {
+  const s = state, t = spNow().t, allP = pool(t), R = kebutuhan(s);
+  const mode = $('optMode').value;
+  const stockOnly = $('useStockOnly').checked;
+  const lockedMap = new Map(mix.filter(m => m.lock && m.p > 0).map(m => [m.g.n, m.p]));
+  const lockedSum = [...lockedMap.values()].reduce((a, b) => a + b, 0);
+
+  if (lockedSum >= 100) { toast('Total bahan terkunci sudah >= 100%!'); playSfx('error'); return; }
+  const P = allP.filter(b => lockedMap.has(b.n) || !stockOnly || !unavailable.has(b.n));
+  if (P.length < 2) { toast('Stok tersedia terlalu sedikit!'); playSfx('error'); return; }
+
+  const execute = () => {
+    const n = P.length, H = { rum: [30, 70], hind: [50, 80], rab: [40, 70] }[t];
+    const ks = ['e', 'pk', 'ca', 'p'].concat(R.sk ? ['sk'] : []);
+    const band = r => r.max === Infinity ? [r.min * 1.02, Infinity] : [r.min + (r.max - r.min) * .1, r.max - (r.max - r.min) * .1];
+    const B = Object.fromEntries(ks.map(k => [k, band(R[k])]));
+    const price = P.map(b => b.pr / (b.bk / 100));
+    const fixedU = P.map(b => lockedMap.has(b.n) ? Math.round(lockedMap.get(b.n) * 2) : 0);
+    const freeIdx = P.map((b, i) => lockedMap.has(b.n) ? -1 : i).filter(i => i >= 0);
+    const remTotal = Math.max(0, 200 - fixedU.reduce((a, b) => a + b, 0));
+
+    const score = u => {
+      let pen = 0, cost = 0, gH = 0, gK = 0;
+      const c = {}; ks.forEach(k => c[k] = 0);
+      for (let i = 0; i < n; i++) {
+        if (!u[i]) continue;
+        const w = u[i] / 200;
+        cost += w * price[i];
+        ks.forEach(k => c[k] += w * (P[i][k] || 0));
+        P[i].g === 'H' ? gH += u[i] : gK += u[i];
+      }
+      ks.forEach(k => {
+        const [a, b] = B[k], sc = Math.max(Math.abs(a), .1);
+        if (c[k] < a) pen += (a - c[k]) / sc * 1000;
+        else if (c[k] > b) pen += (c[k] - b) / sc * 1000;
+        if (mode === 'balanced' && isFinite(b)) pen += Math.abs(c[k] - (a + b) / 2) / sc * 12;
+      });
+      for (let i = 0; i < n; i++) {
+        const l = P[i].lim;
+        if (l && u[i]) {
+          const g = P[i].g === 'H' ? gH : gK, sh = u[i] / g * 100;
+          if (sh > l) pen += (sh - l) / l * 1000;
+        }
+      }
+      if (H) {
+        const h = gH / 2;
+        if (h < H[0]) pen += (H[0] - h) * 20;
+        if (h > H[1]) pen += (h - H[1]) * 20;
+        if (mode === 'forage') pen -= h * 1.8;
+      }
+      return pen + (cost / 1000) * (mode === 'cheap' ? 1 : 0.35);
+    };
+
+    let best = null, bs = 1e18;
+    for (let r = 0; r < 40; r++) {
+      const u = fixedU.slice();
+      const pick = [...freeIdx].sort(() => Math.random() - .5).slice(0, Math.min(6, freeIdx.length));
+      let rem = remTotal;
+      pick.forEach((i, k) => {
+        const x = k === pick.length - 1 ? rem : Math.min(rem, 10 + Math.floor(Math.random() * 55));
+        u[i] = x; rem -= x;
+      });
+      let cur = score(u);
+      for (let it = 0; it < 2500; it++) {
+        if (freeIdx.length < 2) break;
+        const i = freeIdx[Math.floor(Math.random() * freeIdx.length)];
+        const j = freeIdx[Math.floor(Math.random() * freeIdx.length)];
+        if (i === j || !u[i]) continue;
+        const d = Math.min(u[i], [1, 2, 4][Math.floor(Math.random() * 3)]);
+        u[i] -= d; u[j] += d;
+        const x = score(u);
+        if (x <= cur) cur = x;
+        else { u[i] += d; u[j] -= d; }
+      }
+      if (cur < bs) { bs = cur; best = u.slice(); }
+    }
+
+    const prevPrice = new Map(mix.map(m => [m.g.n, m.pr]));
+    mix = P.map((g, i) => ({ g, p: best[i] / 2, pr: prevPrice.has(g.n) ? prevPrice.get(g.n) : g.pr, lock: lockedMap.has(g.n) })).filter(m => m.p > 0);
+    renderAll();
+    const V = validasi();
+    if (!silent) {
+      playSfx(V.valid ? 'powerup' : 'click');
+      toast(V.valid ? 'S-RANK! Ransum optimal berhasil di-craft!' : 'Ransum dibuat — cek saran Prof. Nutri.');
+    }
+  };
+
+  if (silent) { execute(); return; }
+  playSfx('click');
+  $('craftLoader').classList.remove('hid');
+  $('craftLoaderFill').style.width = '30%';
+  setTimeout(() => $('craftLoaderFill').style.width = '85%', 90);
+  setTimeout(() => {
+    $('craftLoaderFill').style.width = '100%';
+    execute();
+    setTimeout(() => { $('craftLoader').classList.add('hid'); $('craftLoaderFill').style.width = '0%'; }, 140);
+  }, 210);
+}
+
+/* ==========================================================================
+   8. UI RENDERING
+   ========================================================================== */
+function renderStep1() {
+  $('catGrid').innerHTML = Object.keys(TERNAK).map(k =>
+    `<div class="cat-card ${state.kat === k ? 'active' : ''}" data-kat="${k}">${PX_CAT_SVG[k]}<span>${k}</span></div>`
+  ).join('');
+  document.querySelectorAll('[data-kat]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    state.kat = el.dataset.kat;
+    state.jns = Object.keys(TERNAK[state.kat])[0];
+    state.fase = Object.keys(TERNAK[state.kat][state.jns].fase)[0];
+    syncDefaults(true);
+  });
+
+  $('jnsPills').innerHTML = Object.keys(TERNAK[state.kat]).map(j =>
+    `<button class="pill ${state.jns === j ? 'active' : ''}" data-jns="${j}">${j}</button>`
+  ).join('');
+  document.querySelectorAll('[data-jns]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    state.jns = el.dataset.jns;
+    state.fase = Object.keys(TERNAK[state.kat][state.jns].fase)[0];
+    syncDefaults(true);
+  });
+
+  const sp = spNow();
+  $('fasePills').innerHTML = Object.keys(sp.fase).map(f =>
+    `<button class="pill ${state.fase === f ? 'active' : ''}" data-fase="${f}">${f}</button>`
+  ).join('');
+  document.querySelectorAll('[data-fase]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    state.fase = el.dataset.fase;
+    syncDefaults(false);
+  });
+
+  const f = sp.fase[state.fase], poul = sp.t === 'poul';
+  $('lblBw').textContent = poul ? 'Bobot Badan (gram)' : 'Bobot Badan (kg)';
+  $('bwRange').max = poul ? 3500 : (state.jns === 'Kelinci' ? 10 : state.jns === 'Kambing' || state.jns === 'Domba' ? 100 : 700);
+  $('bwRange').step = state.jns === 'Kelinci' ? 0.1 : (poul ? 50 : 5);
+  $('bwRange').value = state.bw; $('bw').value = state.bw;
+  $('popRange').value = Math.min(state.pop, 500); $('pop').value = state.pop;
+  $('boxAdg').classList.toggle('hid', f !== 'EXCEL');
+  $('boxIntake').classList.toggle('hid', !poul);
+  $('optForage').classList.toggle('hid', poul);
+  if (poul && $('optMode').value === 'forage') $('optMode').value = 'cheap';
+  if (poul) { $('intRange').value = state.intManual; $('intManual').value = state.intManual; }
+
+  $('srcNote').textContent = poul ? 'NRC/SNI Unggas (As-Fed)' : f === 'EXCEL' ? 'Tabel Sapi Excel (Bilinear)' : 'Standar NRC (Basis BK)';
+  $('arenaSpecies').textContent = `SPECIES: ${state.jns.toUpperCase()}`;
+  $('arenaPop').textContent = `HERD: ${fmt(state.pop)} EKOR`;
+
+  const R = kebutuhan();
+  const chips = [
+    ['Target BK / Pakan', `${fmt(R.bk, poul ? 3 : 2)} kg/hr`],
+    [poul ? 'Energi (EM)' : 'Energi (TDN)', `${fmt(R.e.min, poul ? 0 : 1)}–${fmt(R.e.max, poul ? 0 : 1)} ${poul ? 'kkal' : '%'}`],
+    ['Protein Kasar', `${fmt(R.pk.min, 1)}–${fmt(R.pk.max, 1)}%`],
+    ['Kalsium (Ca)', `${fmt(R.ca.min, 2)}–${fmt(R.ca.max, 2)}%`],
+    ['Fosfor (P)', `${fmt(R.p.min, 2)}–${fmt(R.p.max, 2)}%`]
+  ];
+  if (R.sk) chips.push(['Serat Kasar', R.sk.max === Infinity ? `≥ ${R.sk.min}%` : `≤ ${R.sk.max}%`]);
+  $('targetStrip').innerHTML = chips.map(([l, v]) => `<div class="target-chip"><small>${l}</small><b>${v}</b></div>`).join('');
+}
+
+function syncDefaults(clearMix) {
+  const sp = spNow(), f = sp.fase[state.fase], poul = sp.t === 'poul';
+  state.bw = f === 'EXCEL' ? 300 : f[f.length - 1];
+  if (poul) state.intManual = f[5];
+  if (clearMix) mix = [];
+  renderAll();
+}
+
+function renderMix() {
+  if (!mix.length) {
+    $('mixList').innerHTML = `<div class="px-subbox" style="text-align:center;padding:22px">Mixer kosong. Klik <b>⚡ AUTO-CRAFT RANSUM</b> atau <b>+ KATALOG BAHAN</b>.</div>`;
+    return;
+  }
+  const K = komposisi();
+  $('mixList').innerHTML = mix.map((m, i) => {
+    const gtot = K.gt[m.g.g === 'H' ? 'H' : 'K'] || 1, sh = m.p / gtot * 100;
+    const over = m.g.lim && sh > m.g.lim + .05;
+    return `
+    <div class="mix-item ${m.lock ? 'locked' : ''}">
+      <div class="mix-top">
+        <div class="mix-name">
+          <span class="g-badge g-${m.g.g}">${GRP[m.g.g]}</span>
+          <span>${m.g.n}</span>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="sm" data-lock="${i}">${m.lock ? '🔒 LOCKED' : '🔓 PIN'}</button>
+          <button class="sm danger" data-del="${i}">X</button>
+        </div>
+      </div>
+      <div class="mix-controls">
+        <button class="sm" data-step="${i}" data-d="-1">-1</button>
+        <input type="range" min="0" max="100" step="0.5" value="${m.p}" data-idx="${i}" data-f="p">
+        <input type="number" min="0" max="100" step="0.5" value="${m.p}" data-idx="${i}" data-f="p" class="num" title="Porsi %">
+        <button class="sm" data-step="${i}" data-d="1">+1</button>
+        <input type="number" min="0" step="50" value="${m.pr}" data-idx="${i}" data-f="pr" class="num" title="Harga Rp/kg">
+      </div>
+      <div class="mix-sub">
+        <span>Pasar: Rp ${fmt(m.g.pr * .85)}–${fmt(m.g.pr * 1.2)}/kg</span>
+        ${m.g.lim ? `<span style="color:${over ? 'var(--red)' : 'var(--mute)'}">Grup: ${fmt(sh, 1)}% (maks ${m.g.lim}%)</span>` : `<span>BK ${m.g.bk}% · PK ${m.g.pk}%</span>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  $('mixList').querySelectorAll('input[data-idx]').forEach(el => el.oninput = () => {
+    const idx = +el.dataset.idx, f = el.dataset.f;
+    mix[idx][f] = Math.max(0, +el.value || 0);
+    el.closest('.mix-controls').querySelectorAll(`input[data-f="${f}"]`).forEach(s => { if (s !== el) s.value = mix[idx][f]; });
+    renderTelemetryAndStep3();
+  });
+  $('mixList').querySelectorAll('[data-step]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    const idx = +el.dataset.step, d = +el.dataset.d;
+    mix[idx].p = Math.max(0, Math.min(100, +(mix[idx].p + d).toFixed(1)));
+    renderAll();
+  });
+  $('mixList').querySelectorAll('[data-lock]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    mix[+el.dataset.lock].lock = !mix[+el.dataset.lock].lock;
+    renderMix();
+  });
+  $('mixList').querySelectorAll('[data-del]').forEach(el => el.onclick = () => {
+    playSfx('click');
+    mix.splice(+el.dataset.del, 1);
+    renderAll();
+  });
+}
+
+function renderTelemetryAndStep3() {
+  const V = validasi();
+  const E = ekonomi(V, mix, state.pop, 30, V.sp.t);
+  lastValidStatus = !mix.length ? 'idle' : (V.valid ? 'ok' : 'warn');
+
+  // Sticky HUD
+  $('hudAnimal').textContent = `${state.jns.toUpperCase()} · ${state.fase.toUpperCase()}`;
+  $('hudPct').textContent = `PORSI: ${fmt(V.K.tot, 0)}%`;
+  $('hudPct').className = `hud-chip ${Math.abs(V.K.tot - 100) <= 0.1 && mix.length ? 'ok' : (V.K.tot > 100 ? 'err' : '')}`;
+  $('hudStatus').textContent = !mix.length ? 'QUEST: IDLE' : (V.valid ? '★ S-RANK VALID' : '⚠ BELUM PAS');
+  $('hudStatus').className = `hud-chip ${!mix.length ? '' : (V.valid ? 'ok' : 'warn')}`;
+  $('hudCost').textContent = `RP ${fmt(E.cost)}/HR`;
+  $('arenaRank').textContent = !mix.length ? 'RANK: --' : (V.valid ? 'RANK: S ★' : 'RANK: B');
+  $('totPorsiText').textContent = `TOTAL: ${fmt(V.K.tot, 1)}%`;
+
+  // NPC Dialog Diagnostic
+  if (!mix.length) {
+    $('npcDialogContainer').innerHTML = `<div class="npc-dialog"><div class="npc-portrait">${PX_NPC_SVG}</div><div><div class="npc-name">PROF. NUTRI (AI GUIDE)</div><div class="npc-text">Selamat datang di Pixel Farm Lab! Klik <b>⚡ AUTO-CRAFT RANSUM</b> untuk meracik pakan otomatis.</div></div></div>`;
+  } else if (V.valid) {
+    $('npcDialogContainer').innerHTML = `<div class="npc-dialog ok"><div class="npc-portrait">${PX_NPC_SVG}</div><div><div class="npc-name">PROF. NUTRI — QUEST COMPLETE!</div><div class="npc-text">Luar biasa! Ransum mencapai <b>S-RANK</b>. Semua nutrisi masuk zona aman. Cek biaya & adukan di Langkah 3!</div></div></div>`;
+  } else {
+    const p = V.pesan[0];
+    $('npcDialogContainer').innerHTML = `<div class="npc-dialog ${p.st}"><div class="npc-portrait">${PX_NPC_SVG}</div><div><div class="npc-name">PROF. NUTRI (SARAN TAKTIS)</div><div class="npc-text">${V.pesan.slice(0, 2).map(x => '▸ ' + x.txt).join('<br>')}</div>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+        ${p.action === 'norm' ? `<button class="sm primary" id="npcNorm">NORMALKAN 100%</button>` : ''}
+        ${p.suggest ? `<button class="sm" id="npcAdd">+ TAMBAH ${p.suggest.n}</button>` : ''}
+      </div></div></div>`;
+    if ($('npcNorm')) $('npcNorm').onclick = normalizeMix;
+    if ($('npcAdd')) $('npcAdd').onclick = () => {
+      const target = pool().find(x => x.n === p.suggest.n);
+      if (target && !mix.find(m => m.g.n === target.n)) {
+        mix.push({ g: target, p: 5, pr: target.pr, lock: false });
+        playSfx('add'); toast(`${target.n} ditambahkan`); renderAll();
+      }
+    };
+  }
+
+  // Pixel Charts 1 & 2
+  renderPixelRadar(V);
+  renderPixelDonut(V);
+
+  // Chart 4: Pixel Arcade Power-Meters
+  const cap = V.K.c.p > 0 ? V.K.c.ca / V.K.c.p : 0;
+  const isLayer = V.sp.t === 'poul' && state.fase.includes('Layer');
+  const capMin = isLayer ? 3.5 : 1.2, capMax = isLayer ? 6.0 : 2.5, capScale = isLayer ? 8 : 4;
+  const capPct = Math.min(100, Math.max(0, cap / capScale * 100));
+  let mHtml = `<div class="meter-box">
+    <div class="meter-head"><span>RASIO CA : P</span><span>${cap ? fmt(cap, 2) + ' : 1' : '--'}</span></div>
+    <div class="meter-track"><div class="meter-zone" style="left:${capMin / capScale * 100}%;width:${(capMax - capMin) / capScale * 100}%"></div><div class="meter-needle" style="left:${capPct}%"></div></div>
+  </div>`;
+  if (V.sp.t !== 'poul') {
+    const h = V.K.h;
+    mHtml += `<div class="meter-box">
+      <div class="meter-head"><span>HIJAUAN : KONSENTRAT</span><span>${fmt(h, 0)}% : ${fmt(mix.length ? 100 - h : 0, 0)}%</span></div>
+      <div class="meter-track"><div class="meter-zone" style="left:30%;width:40%"></div><div class="meter-needle" style="left:${Math.min(100, h)}%"></div></div>
+    </div>`;
+  }
+  $('ratioContainer').innerHTML = mHtml;
+
+  // Chart 3: Segmented RPG HP Bars
+  const T = { ok: 'PAS', lo: 'KURANG', hi: 'LEBIH', idle: '--' };
+  $('nutTable').innerHTML = V.items.map(i => {
+    const ref = i.r.min || i.r.max;
+    const pct = i.k === 'sk' ? (i.st === 'hi' ? 100 : Math.min(i.v / (i.r.max === Infinity ? i.r.min : i.r.max) * 100, 100)) : Math.min(i.v / ref * 100, 100);
+    const kb = i.r.max === Infinity ? '≥ ' + fmt(i.r.min, i.dp) : i.k === 'sk' && V.sp.t === 'poul' ? '≤ ' + fmt(i.r.max, i.dp) : fmt(i.r.min, i.dp) + '–' + fmt(i.r.max, i.dp);
+    const segs = 10, filled = i.st === 'idle' ? 0 : Math.round(pct / 100 * segs);
+    const bar = Array.from({ length: segs }, (_, idx) => `<div class="hp-seg ${idx < filled ? 'on ' + i.st : ''}"></div>`).join('');
+    return `<tr>
+      <td><b>${i.lab}</b> <small class="muted">(${i.u})</small></td>
+      <td class="num">${kb}</td>
+      <td class="num"><b>${fmt(i.v, i.dp)}</b></td>
+      <td><div class="hp-bar">${bar}</div></td>
+      <td><span class="st-tag ${i.st}">${T[i.st]}</span></td>
+    </tr>`;
+  }).join('');
+
+  renderStep3(V);
+}
+
+function renderStep3(V) {
+  const hasData = mix.length > 0 && V.K.tot > 0;
+  $('step3Empty').classList.toggle('hid', hasData);
+  $('step3Content').classList.toggle('hid', !hasData);
+  $('step3Warn').classList.toggle('hid', !hasData || V.valid);
+  if ($('warnPortrait')) $('warnPortrait').innerHTML = PX_NPC_SVG;
+  if (!hasData) return;
+
+  const pop = Math.max(1, state.pop);
+  const per = $('periodSel').value === 'custom' ? Math.max(1, +$('periodCustom').value || 30) : +$('periodSel').value;
+  const t = V.sp.t, E = ekonomi(V, mix, pop, per, t), Kc = kecernaan(t, V.K.c, V.K.h);
+  const rankCls = V.valid ? 's-rank' : '';
+
+  $('kpiGrid').innerHTML = `
+    <div class="kpi-card ${rankCls}"><small>BIAYA / EKOR / HARI</small><div class="kpi-val">Rp ${fmt(E.cost)}</div><div class="kpi-sub">${state.jns} · ${state.fase}</div></div>
+    <div class="kpi-card ${rankCls}"><small>HARGA RANSUM / KG</small><div class="kpi-val">Rp ${fmt(E.perKg)}</div><div class="kpi-sub">Basis pakan timbang</div></div>
+    <div class="kpi-card ${rankCls}"><small>PAKAN TOTAL / HARI</small><div class="kpi-val">${fmt(E.fed * pop, 1)} kg</div><div class="kpi-sub">${fmt(pop)} ekor (${fmt(E.fed * 1000)} g)</div></div>
+    <div class="kpi-card ${rankCls}"><small>TOTAL BIAYA (${per} HR)</small><div class="kpi-val">Rp ${fmt(E.total)}</div><div class="kpi-sub">Total pakan: ${fmt(E.fed * pop * per, 1)} kg</div></div>
+  `;
+
+  // Batch Mixer
+  const batchKg = Math.max(1, +$('batchKg').value || 100), totFed = E.fed || 1;
+  let bCost = 0;
+  $('batchTable').innerHTML = E.rows.map(r => {
+    const wKg = (r.fed / totFed) * batchKg, c = wKg * r.pr; bCost += c;
+    return `<tr><td>${r.n}</td><td class="num"><b>${fmt(wKg, 2)}</b></td><td class="num">${fmt(wKg * 1000)}</td><td class="num">Rp ${fmt(c)}</td></tr>`;
+  }).join('') + `<tr><th>TOTAL</th><th class="num">${fmt(batchKg, 2)}</th><th class="num">${fmt(batchKg * 1000)}</th><th class="num">Rp ${fmt(bCost)}</th></tr>`;
+
+  // Chart 5: Cost Driver
+  const sorted = [...E.rows].sort((a, b) => b.cost - a.cost), maxC = E.cost || 1;
+  $('costDriverChart').innerHTML = sorted.map(r => {
+    const pct = r.cost / maxC * 100;
+    return `<div class="cost-row"><div class="cost-head"><span>${r.n}</span><span><b>${fmt(pct, 1)}%</b> (Rp ${fmt(r.cost)})</span></div><div class="cost-track"><div class="cost-fill" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+
+  // Feed Cost / Gain & ROI
+  const defAdg = state.fase === 'Penggemukan' && state.jns === 'Sapi' ? state.adg : (t === 'poul' ? 0.06 : (state.jns === 'Kelinci' ? 0.035 : 0.12));
+  const fcg = defAdg > 0 ? E.cost / defAdg : 0;
+  const sell = +$('sellPrice').value || 55000;
+  const margin = sell - fcg;
+  $('fcgContent').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><span class="muted">Feed Cost / kg Gain (PBBH ${fmt(defAdg, 2)} kg):</span><div class="px-title" style="font-size:13px;color:var(--green);margin-top:4px">Rp ${fmt(fcg)} / kg</div></div>
+      <div><span class="muted">Est. Margin Kotor / kg:</span><div class="px-title" style="font-size:13px;color:${margin >= 0 ? 'var(--cyan)' : 'var(--red)'};margin-top:4px">Rp ${fmt(margin)}</div></div>
+    </div>`;
+
+  // Daily Recipe
+  $('dailyTable').innerHTML = E.rows.map(r =>
+    `<tr><td>${r.n}</td><td class="num">${fmt(r.fed * 1000)}</td><td class="num">${fmt(r.fed * pop, 1)}</td><td class="num">Rp ${fmt(r.cost * pop)}</td></tr>`
+  ).join('') + `<tr><th>TOTAL</th><th class="num">${fmt(E.fed * 1000)}</th><th class="num">${fmt(E.fed * pop, 1)}</th><th class="num">Rp ${fmt(E.cost * pop)}</th></tr>`;
+
+  // Chart 6: Pixel Power-Core Digestibility
+  $('digRings').innerHTML = Kc.items.map(([l, v], idx) => {
+    const rk = v >= 75 ? 'S' : (v >= 65 ? 'A' : (v >= 55 ? 'B' : 'C'));
+    const col = rk === 'S' ? 'var(--green)' : (rk === 'A' ? 'var(--cyan)' : 'var(--gold)');
+    return `<div class="dig-card"><canvas id="digCv_${idx}" width="48" height="48" style="width:58px"></canvas><div style="font-size:16px">${l}</div><div class="dig-rank" style="color:${col};border:1px solid ${col}">RANK ${rk}</div></div>`;
+  }).join('');
+  Kc.items.forEach(([, v], idx) => drawPixelGauge($(`digCv_${idx}`), v));
+  $('digTips').innerHTML = Kc.tips.map(x => `<li>${x}</li>`).join('');
+}
+
+function renderAll() { renderStep1(); renderMix(); renderTelemetryAndStep3(); }
+function normalizeMix() {
+  const t = mix.reduce((a, m) => a + m.p, 0);
+  if (t > 0) { mix.forEach(m => m.p = +(m.p * 100 / t).toFixed(2)); playSfx('add'); renderAll(); toast('Porsi dinormalkan ke 100%'); }
+}
+
+/* ==========================================================================
+   9. MODALS: KATALOG, SAVED RECIPES, COMPARE
+   ========================================================================== */
+function renderCatalog() {
+  const q = $('catSearch').value.toLowerCase(), f = $('catFilter').value, poul = spNow().t === 'poul';
+  $('thEnergi').textContent = poul ? 'EM' : 'TDN%';
+  const P = pool().filter(b => (f === 'ALL' || b.g === f) && b.n.toLowerCase().includes(q));
+  $('catTable').innerHTML = P.map(b => {
+    const inMix = mix.some(m => m.g.n === b.n), avail = !unavailable.has(b.n);
+    return `<tr>
+      <td><input type="checkbox" ${avail ? 'checked' : ''} data-stock="${b.n}" style="width:auto"></td>
+      <td><b>${b.n}</b> <span class="g-badge g-${b.g}">${GRP[b.g]}</span></td>
+      <td class="num">${b.bk}</td><td class="num">${fmt(b.e, poul ? 0 : 1)}</td><td class="num">${b.pk}</td>
+      <td class="num">${b.ca}</td><td class="num">${b.p}</td><td class="num">Rp ${fmt(b.pr)}</td>
+      <td><button class="sm ${inMix ? '' : 'primary'}" data-pick="${b.n}" ${inMix ? 'disabled' : ''}>${inMix ? 'ADA' : '+ PILIH'}</button>
+      ${b.g === 'X' ? `<button class="sm danger" data-delcust="${b.n}">X</button>` : ''}</td>
+    </tr>`;
+  }).join('');
+  $('catTable').querySelectorAll('[data-stock]').forEach(el => el.onchange = () => {
+    el.checked ? unavailable.delete(el.dataset.stock) : unavailable.add(el.dataset.stock);
+    saveStorage();
+  });
+  $('catTable').querySelectorAll('[data-pick]').forEach(el => el.onclick = () => {
+    const b = pool().find(x => x.n === el.dataset.pick);
+    if (b && !mix.some(m => m.g.n === b.n)) { mix.push({ g: b, p: 10, pr: b.pr, lock: false }); playSfx('add'); renderAll(); renderCatalog(); toast(`${b.n} ditambahkan`); }
+  });
+  $('catTable').querySelectorAll('[data-delcust]').forEach(el => el.onclick = () => {
+    custom = custom.filter(c => c.n !== el.dataset.delcust); mix = mix.filter(m => m.g.n !== el.dataset.delcust);
+    saveStorage(); renderAll(); renderCatalog(); toast('Item kustom dihapus');
+  });
+}
+
+function renderSavedList() {
+  $('savedList').innerHTML = savedRecipes.length ? savedRecipes.map((r, i) => `
+    <div class="px-subbox" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+      <div><b>${r.name}</b><br><span class="muted" style="font-size:16px">${r.state.jns} · ${r.state.fase} · ${r.mix.length} bahan</span></div>
+      <div style="display:flex;gap:6px"><button class="sm primary" data-load="${i}">MUAT</button><button class="sm danger" data-delrec="${i}">X</button></div>
+    </div>`).join('') : '<p class="muted" style="text-align:center">Belum ada resep tersimpan.</p>';
+  $('savedList').querySelectorAll('[data-load]').forEach(el => el.onclick = () => {
+    const r = savedRecipes[+el.dataset.load]; state = { ...r.state };
+    const P = pool(TERNAK[state.kat][state.jns].t);
+    mix = r.mix.map(m => ({ g: P.find(x => x.n === m.n) || m.g, p: m.p, pr: m.pr, lock: !!m.lock })).filter(m => m.g);
+    playSfx('powerup'); renderAll(); closeModal('modalSave'); toast(`Resep "${r.name}" dimuat`);
+  });
+  $('savedList').querySelectorAll('[data-delrec]').forEach(el => el.onclick = () => {
+    savedRecipes.splice(+el.dataset.delrec, 1); saveStorage(); renderSavedList();
+  });
+}
+
+function renderCompare() {
+  const opts = [{ id: 'ACTIVE', name: '● Resep Aktif Saat Ini' }, ...savedRecipes.map((r, i) => ({ id: String(i), name: r.name }))];
+  const html = opts.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
+  $('cmpA').innerHTML = html; $('cmpB').innerHTML = html;
+  if (opts.length > 1) $('cmpB').value = '0';
+  updateCompare();
+}
+function updateCompare() {
+  const getR = id => id === 'ACTIVE' ? { name: 'Resep Aktif', state, mix } : (() => {
+    const r = savedRecipes[+id]; if (!r) return null;
+    const P = pool(TERNAK[r.state.kat][r.state.jns].t);
+    return { name: r.name, state: r.state, mix: r.mix.map(m => ({ g: P.find(x => x.n === m.n) || m.g, p: m.p, pr: m.pr })) };
+  })();
+  const A = getR($('cmpA').value), B = getR($('cmpB').value); if (!A || !B) return;
+  const ev = R => { const V = validasi(R.state, R.mix); return { V, E: ekonomi(V, R.mix, R.state.pop, 30, V.sp.t) }; };
+  const eA = ev(A), eB = ev(B);
+  const rows = [
+    ['Ternak & Fase', `${A.state.jns} (${A.state.fase})`, `${B.state.jns} (${B.state.fase})`],
+    ['Harga / kg', `Rp ${fmt(eA.E.perKg)}`, `Rp ${fmt(eB.E.perKg)}`],
+    ['Biaya / Ekor / Hr', `Rp ${fmt(eA.E.cost)}`, `Rp ${fmt(eB.E.cost)}`],
+    ['Energi (TDN/EM)', fmt(eA.V.K.c.e, 1), fmt(eB.V.K.c.e, 1)],
+    ['Protein Kasar (%)', fmt(eA.V.K.c.pk, 2), fmt(eB.V.K.c.pk, 2)],
+    ['Kalsium (%)', fmt(eA.V.K.c.ca, 2), fmt(eB.V.K.c.ca, 2)],
+    ['Fosfor (%)', fmt(eA.V.K.c.p, 2), fmt(eB.V.K.c.p, 2)]
+  ];
+  $('cmpResult').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Stat</th><th class="num">${A.name}</th><th class="num">${B.name}</th></tr></thead><tbody>${rows.map(([l, a, b]) => `<tr><td>${l}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ==========================================================================
+   10. EVENTS & BOOT
+   ========================================================================== */
+function openModal(id) { playSfx('click'); $(id).classList.add('open'); }
+function closeModal(id) { playSfx('click'); $(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
+document.querySelectorAll('.modal-backdrop').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('open'); });
+document.querySelectorAll('.step-btn').forEach(b => b.onclick = () => {
+  playSfx('click');
+  document.querySelectorAll('.step-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); $(b.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.querySelectorAll('[data-batch]').forEach(b => b.onclick = () => {
+  playSfx('click'); $('batchKg').value = b.dataset.batch; renderTelemetryAndStep3();
+});
+
+$('btnSfx').onclick = () => { sfxOn = !sfxOn; $('btnSfx').textContent = sfxOn ? '♪ SFX:ON' : '♪ SFX:OFF'; $('btnSfx').classList.toggle('active-toggle', sfxOn); if (sfxOn) playSfx('click'); };
+$('btnCrt').onclick = () => { playSfx('click'); const on = document.body.classList.toggle('crt'); $('btnCrt').textContent = on ? 'CRT:ON' : 'CRT:OFF'; $('btnCrt').classList.toggle('active-toggle', on); };
+$('btnTheme').onclick = () => {
+  playSfx('click');
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('nc_px_theme', next);
+  renderTelemetryAndStep3();
+};
+if (localStorage.getItem('nc_px_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+
+$('bwRange').oninput = () => { state.bw = +$('bwRange').value; $('bw').value = state.bw; renderStep1(); renderTelemetryAndStep3(); };
+$('bw').oninput = () => { state.bw = Math.max(1, +$('bw').value || 1); $('bwRange').value = state.bw; renderStep1(); renderTelemetryAndStep3(); };
+$('popRange').oninput = () => { state.pop = +$('popRange').value; $('pop').value = state.pop; renderStep1(); renderTelemetryAndStep3(); };
+$('pop').oninput = () => { state.pop = Math.max(1, +$('pop').value || 1); $('popRange').value = state.pop; renderStep1(); renderTelemetryAndStep3(); };
+$('adg').onchange = () => { state.adg = +$('adg').value; renderStep1(); renderTelemetryAndStep3(); };
+$('intRange').oninput = () => { state.intManual = +$('intRange').value; $('intManual').value = state.intManual; renderStep1(); renderTelemetryAndStep3(); };
+$('intManual').oninput = () => { state.intManual = Math.max(5, +$('intManual').value || 5); $('intRange').value = state.intManual; renderStep1(); renderTelemetryAndStep3(); };
+
+$('btnAuto').onclick = () => runOptimizer(false);
+$('btnNorm').onclick = normalizeMix;
+$('btnClear').onclick = () => { playSfx('click'); mix = []; renderAll(); toast('Mixer dikosongkan'); };
+$('btnCatalog').onclick = () => { renderCatalog(); openModal('modalCatalog'); };
+$('catSearch').oninput = renderCatalog; $('catFilter').onchange = renderCatalog;
+$('periodSel').onchange = () => { $('periodCustom').classList.toggle('hid', $('periodSel').value !== 'custom'); renderTelemetryAndStep3(); };
+$('periodCustom').oninput = renderTelemetryAndStep3;
+$('batchKg').oninput = renderTelemetryAndStep3;
+$('sellPrice').oninput = renderTelemetryAndStep3;
+$('btnPrint').onclick = () => window.print();
+
+$('btnCsv').onclick = () => {
+  const V = validasi(), pop = state.pop, per = $('periodSel').value === 'custom' ? (+$('periodCustom').value || 30) : +$('periodSel').value;
+  const E = ekonomi(V, mix, pop, per, V.sp.t);
+  const q = [['Ternak', `${state.jns} ${state.fase}`], ['Populasi', pop], ['Periode (hari)', per], [], ['Bahan', 'Porsi %', 'As-Fed g/ekor/hari', 'Harga/kg', 'Biaya/ekor/hari'],
+    ...E.rows.map(r => [r.n, r.p, Math.round(r.fed * 1000), r.pr, Math.round(r.cost)]), [], ['Harga/kg', Math.round(E.perKg)], ['Biaya/ekor/hari', Math.round(E.cost)], ['Total biaya', Math.round(E.total)]];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + q.map(r => r.join(';')).join('\n')], { type: 'text/csv' }));
+  a.download = `pixel-farm-${state.jns.toLowerCase().replace(/\s+/g, '-')}.csv`; a.click(); toast('CSV diunduh');
+};
+
+const CF = [['n', 'Nama bahan', 'text'], ['pr', 'Harga (Rp/kg)'], ['bk', 'BK (%)'], ['e', 'TDN% / EM'], ['pk', 'PK (%)'], ['sk', 'SK (%)'], ['ca', 'Ca (%)'], ['p', 'P (%)']];
+$('customForm').innerHTML = CF.map(([k, l, t]) => `<div><label>${l}</label><input id="c_${k}" type="${t || 'number'}" step="any"></div>`).join('');
+$('btnAddCustom').onclick = () => {
+  const g = id => +$('c_' + id).value || 0, n = $('c_n').value.trim(); if (!n) { toast('Isi nama bahan'); return; }
+  const poul = spNow().t === 'poul';
+  custom.push({ n, g: 'X', pr: g('pr'), bk: poul ? 100 : (g('bk') || 100), e: g('e'), pk: g('pk'), sk: g('sk'), ca: g('ca'), p: g('p'), lim: null, t: poul ? 'poul' : 'rum' });
+  saveStorage(); renderCatalog(); CF.forEach(([k]) => $('c_' + k).value = ''); playSfx('add'); toast(`Item "${n}" disimpan`);
+};
+
+$('btnSaveModal').onclick = () => { renderSavedList(); openModal('modalSave'); };
+$('btnSaveRecipe').onclick = () => {
+  if (!mix.length) { toast('Mixer kosong'); return; }
+  const name = $('recipeName').value.trim() || `${state.jns} ${state.fase}`;
+  savedRecipes.unshift({ name, state: { ...state }, mix: mix.map(m => ({ n: m.g.n, g: m.g, p: m.p, pr: m.pr, lock: m.lock })) });
+  $('recipeName').value = ''; saveStorage(); renderSavedList(); playSfx('add'); toast(`Resep "${name}" disimpan`);
+};
+$('btnCompare').onclick = () => { renderCompare(); openModal('modalCompare'); };
+$('cmpA').onchange = updateCompare; $('cmpB').onchange = updateCompare;
+$('btnGuide').onclick = () => openModal('modalGuide');
+
+$('btnExportJson').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ custom, savedRecipes }, null, 2)], { type: 'application/json' }));
+  a.download = 'nutri-core-pixel-backup.json'; a.click(); toast('Backup JSON diunduh');
+};
+$('importJson').onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (Array.isArray(d.custom)) custom = d.custom;
+      if (Array.isArray(d.savedRecipes)) savedRecipes = d.savedRecipes;
+      saveStorage(); renderSavedList(); renderAll(); playSfx('powerup'); toast('Backup JSON diimpor');
+    } catch { toast('JSON tidak valid'); playSfx('error'); }
+  };
+  rd.readAsText(file);
+};
+
+// Boot & Animation Loop
+saveStorage();
+runOptimizer(true);
+setInterval(() => { animTick++; drawFarmArena(); }, 140);
+</script>
+</body>
+</html>
